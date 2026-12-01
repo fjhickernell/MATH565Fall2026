@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Fred J. Hickernell">
-  <meta name="dcterms.date" content="2026-11-25">
+  <meta name="dcterms.date" content="2026-12-01">
   <title>MATH 565 — Fall 2026</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -102,7 +102,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="02-generating-samples_files/libs/revealjs/dist/theme/quarto-a664b1983e8cc89d9c679e21ad3b654e.css">
+  <link rel="stylesheet" href="02-generating-samples_files/libs/revealjs/dist/theme/quarto-bf73474f6decf9d71def100f1b8f4573.css">
   <link href="02-generating-samples_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="02-generating-samples_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="02-generating-samples_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -709,7 +709,7 @@ Fred J. Hickernell
 </div>
 </div>
 
-  <p class="date">November 25, 2026</p>
+  <p class="date">December 1, 2026</p>
 </section>
 <section id="course-map" class="title-slide slide level1 deck-course-map center" data-tree-marker="deck-02-overview">
 <h1>Course Map</h1>
@@ -798,8 +798,8 @@ This deck
 </ul>
 </div><div class="column" style="width:5%;">
 
-</div><div class="column" style="width:34%;">
-<p><img data-src="assets/images/random-variables-not-from-stork.png" style="width: 100%; clip-path: inset(7.9% 0 7.9% 0); margin: -7.9% 0;" alt="A stork carrying a bag labeled random variable, crossed out with a large red X"></p>
+</div><div class="column stork-illustration" style="width:34%;">
+<p><img data-src="assets/images/random-variables-not-from-stork.png" style="width: 87%; clip-path: inset(7.9% 0); margin: -6.8% 0;" alt="A stork carrying a bag labeled random variable, crossed out with a large red X"></p>
 </div></div>
 <div class="key-point">
 <p><span class="alert">Uniform</span> numbers are the raw material</p>
@@ -813,26 +813,31 @@ This deck
   <div class="tree-component__label" data-label-id="random-generation" style="--tree-left: 3%; --tree-top: 57%; --tree-align: center;">(Quasi-)Random<br>Number Generation</div>
 </div>
 
-<p>For a random design with individually uniform inputs:</p>
-<p><span class="math display">\[
-U_i\sim\Unif[0,1],\qquad i=0,1,\ldots
-\]</span></p>
-<p>For example: IID, randomized Latin hypercube, or randomized low discrepancy</p>
+<p>Each <span class="math inline">\(U_i\sim\Unif[0,1]\)</span>: IID, randomized Latin hypercube, or randomized low discrepancy</p>
 <p>For a <span class="alert">target</span> cumulative distribution function <span class="math inline">\(F\)</span>, define</p>
 <p><span class="math display">\[
 Q(u):=\inf\{x\in\reals:F(x)\ge u\},\qquad 0&lt;u&lt;1
 \]</span></p>
-<p>Then <span class="math inline">\(Q(u)\le x \iff u\le F(x)\)</span></p>
-<p>&nbsp;</p>
-<p>For <span class="math inline">\(X:=Q(U)\)</span></p>
+<p>Since <span class="math inline">\(Q(u)\le x \iff u\le F(x)\)</span>, setting <span class="math inline">\(X_i=Q(U_i)\)</span> gives</p>
 <p><span class="math display">\[
-\Prob(X\le x)=\Prob\{Q(U)\le x\}
-=\Prob\{U\le F(x)\}=F(x)
+\Prob(X_i\le x)=\Prob\{U_i\le F(x)\}=F(x)
 \]</span></p>
-<p>Thus each <span class="math inline">\(X_i:=Q(U_i)\)</span> has the <span class="alert">target</span> CDF <span class="math inline">\(F\)</span></p>
-<p><span class="alert">IID</span> inputs yield IID targets; other designs need not give independent targets</p>
-<p>Fixed low discrepancy nodes use the same transform for <span class="alert">quadrature</span>; a fixed node has no target marginal law</p>
-<p><a href="https://github.com/fjhickernell/MATH565Fall2026/blob/main/notebooks/sampling/GeneratingSamples.ipynb">Try the quantile-transform examples in the companion <code>GeneratingSamples</code> notebook</a></p>
+<p><span class="alert">IID</span> inputs give IID targets; a randomized design can give dependent targets</p>
+<p>Fixed nodes give <span class="alert">quadrature</span> values without a marginal law<br> The unscrambled Sobol’ sequence starts at zero, where <span class="math inline">\(\Phi^{-1}(0)=-\infty\)</span><br> For normal quantiles, use an interior-point design or justify a boundary rule for the integrand</p>
+<p><a href="https://github.com/fjhickernell/MATH565Fall2026/blob/main/notebooks/sampling/GeneratingSamples.ipynb">Quantile examples in <code>GeneratingSamples</code></a></p>
+<aside class="notes">
+<p>The course’s unscrambled Sobol’ net starts at the origin, which linear matrix scrambling alone preserves. An independent uniform digital shift gives uniform point marginals in the ideal randomized construction. The raw normal quantile at zero is negative infinity. The course version of QMCPy’s Gaussian transform clips probabilities to <span class="math inline">\([\epsilon,1-\epsilon]\)</span> for float64 machine epsilon, so its first coordinate at the origin is about <span class="math inline">\(-8.126\)</span>. That finite value is a library convention. Deleting the first point can destroy net balance.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2">
 
@@ -915,7 +920,7 @@ Q(u):=\inf\{x\in\reals:F(x)\ge u\},\qquad 0&lt;u&lt;1
 </section>
 <section class="slide level2">
 
-<div id="0f265a57" class="cell" data-fig-height="4.8" data-fig-width="12" data-execution_count="1">
+<div id="b2dff195" class="cell" data-fig-height="4.8" data-fig-width="12" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -955,7 +960,7 @@ p_0+(1-p_0)(1-\me^{-\lambda x}), &amp; x&gt;0
 
 </div><div class="column" style="width:47%;">
 <p>For the plot, <span class="math inline">\(p_0=0.3\)</span> and <span class="math inline">\(\lambda=1\)</span></p>
-<div id="64b886d8" class="cell" data-fig-height="4.8" data-fig-width="6.4" data-execution_count="2">
+<div id="8f01a2b6" class="cell" data-fig-height="4.8" data-fig-width="6.4" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -987,7 +992,7 @@ Q(u)=
 
 </div><div class="column" style="width:47%;">
 <p>For the plot, <span class="math inline">\(p_0=0.3\)</span> and <span class="math inline">\(\lambda=1\)</span></p>
-<div id="239dab87" class="cell" data-fig-height="4.8" data-fig-width="6.4" data-execution_count="3">
+<div id="2714629a" class="cell" data-fig-height="4.8" data-fig-width="6.4" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1097,7 +1102,7 @@ X&amp;=-2+0.5\Phi^{-1}(0.90)\\
 </div><div class="column" style="width:6%;">
 
 </div><div class="column" style="width:47%;">
-<div id="2b230ece" class="cell" data-fig-height="4.8" data-fig-width="6.4" data-execution_count="4">
+<div id="33bd536f" class="cell" data-fig-height="4.8" data-fig-width="6.4" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1375,7 +1380,7 @@ X_1&amp;=-\log\bigl(1-\Phi(W_1)\bigr),
 
 <h3 id="the-same-copula-different-marginal-scales">The same copula, different marginal scales</h3>
 <p>Both colors start from the <span class="alert">same independent normal draws</span></p>
-<div id="7f69d8f7" class="cell" data-fig-height="4.1" data-fig-width="12" data-execution_count="5">
+<div id="f906bf28" class="cell" data-fig-height="4.1" data-fig-width="12" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1681,11 +1686,11 @@ M_d:=\max_{0\le j\le d}S_j
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><span class="alert">Lookback</span> call</td>
+<td style="text-align: left;"><span class="alert">Floating-strike lookback</span> call</td>
 <td style="text-align: left;"><span class="math inline">\(\me^{-rT}(S_d-m_d)\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="alert">Lookback</span> put</td>
+<td style="text-align: left;"><span class="alert">Floating-strike lookback</span> put</td>
 <td style="text-align: left;"><span class="math inline">\(\me^{-rT}(M_d-S_d)\)</span></td>
 </tr>
 <tr class="odd">
@@ -1775,13 +1780,13 @@ M_d:=\max_{0\le j\le d}S_j
 =\sqrt{2+\sqrt2}\,\vv_1\Phi^{-1}(U_1)
 +\sqrt{2-\sqrt2}\,\vv_2\Phi^{-1}(U_2)
 \]</span></p>
-<p>so <span class="math inline">\(U_1\)</span> drives <span class="math inline">\(\lambda_1/(\lambda_1+\lambda_2)=(2+\sqrt2)/4\approx85.4\%\)</span> of the total marginal variance</p>
+<p>so <span class="math inline">\(U_1\)</span> drives <span class="math inline">\(\lambda_1/(\lambda_1+\lambda_2)=(2+\sqrt2)/4\approx85.4\%\)</span> of the total variance of the input vector <span class="math inline">\(\vX\)</span> (the trace of <span class="math inline">\(\mSigma\)</span>)</p>
 <ul>
 <li><span class="alert">IID inputs</span>: column order does not change the distribution</li>
 <li><span class="alert">Low discrepancy inputs</span>: column order changes which coordinate drives each principal direction</li>
 </ul>
 <div class="key-point">
-<p>Put the largest eigenvalues first so dominant directions use the low-numbered coordinates, where many low discrepancy constructions are strongest</p>
+<p>Ordering by decreasing eigenvalues is a <span class="alert">heuristic</span><br> For <span class="math inline">\(f(\vX)=\vv_2^{\mathsf T}(\vX-\vmu)\)</span>, only <span class="math inline">\(U_2\)</span> affects the payoff<br> Compare orderings at equal cost for the payoff of interest</p>
 </div>
 </section></section>
 <section>
@@ -1855,8 +1860,7 @@ The art
 </ul>
 </div></div>
 <div class="key-point">
-<p>The density equation supplies the constraint</p>
-<p>The designer supplies the structure that makes the map solvable and useful</p>
+<p>An approximate map gives unweighted averages under the <span class="alert">fitted law</span><br> To estimate the target mean, account for the mismatch with the <a href="04-improving-efficiency.html#transforming-an-integral">change-of-variables weight</a></p>
 </div>
 </section>
 <section class="slide level2">

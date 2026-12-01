@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Fred J. Hickernell">
-  <meta name="dcterms.date" content="2026-11-25">
+  <meta name="dcterms.date" content="2026-12-01">
   <title>MATH 565 — Fall 2026</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -102,7 +102,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="03-markov-chain-monte-carlo_files/libs/revealjs/dist/theme/quarto-a664b1983e8cc89d9c679e21ad3b654e.css">
+  <link rel="stylesheet" href="03-markov-chain-monte-carlo_files/libs/revealjs/dist/theme/quarto-bf73474f6decf9d71def100f1b8f4573.css">
   <link href="03-markov-chain-monte-carlo_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="03-markov-chain-monte-carlo_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="03-markov-chain-monte-carlo_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -699,7 +699,7 @@
 
 <section id="title-slide" data-background-color="#f5f7fb" data-background-image="https://fjhickernell.github.io/MATH565Fall2026/classlib/classlib/quarto/assets/images/normal-scatter.png" data-background-position="top left" data-background-size="55%" class="quarto-title-block center">
   <h1 class="title">MATH 565 — Fall 2026</h1>
-  <p class="subtitle"><span class="deck-title">Markov Chain Monte Carlo</span><br> <span class="deck-meta">Owen, Chapters 6, 8, 11, and 15 (selected topics)<br> Discrepancy: Hickernell, Kirk, Sorokin (2026), Section 5</span><br> <span class="deck-meta"><a href="../assignments/assignment_4.html">Assignment 4</a> due Oct 7</span></p>
+  <p class="subtitle"><span class="deck-title">Markov Chain Monte Carlo</span><br> <span class="deck-meta">Owen, Chs. 6, 8, 11, 15 (selections)<br> Hickernell, Kirk, Sorokin (2026), §5</span><br> <span class="deck-meta"><a href="../assignments/assignment_4.html">Assignment 4</a> due Oct 7</span></p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -709,7 +709,7 @@ Fred J. Hickernell
 </div>
 </div>
 
-  <p class="date">November 25, 2026</p>
+  <p class="date">December 1, 2026</p>
 </section>
 <section id="course-map" class="title-slide slide level1 deck-course-map center" data-tree-marker="deck-03-overview">
 <h1>Course Map</h1>
@@ -884,9 +884,6 @@ X_0=X_1=0,
 \alpha(\vX_i,\vZ_i)=\min\!\left\{1,
 \frac{\widetilde\varrho_{\mathrm{tar}}(\vZ_i)\varrho_{\mathrm{prop}}(\vX_i\mid \vZ_i)}
 {\widetilde\varrho_{\mathrm{tar}}(\vX_i)\varrho_{\mathrm{prop}}(\vZ_i\mid \vX_i)}\right\}
-=\min\!\left\{1,
-\frac{\text{joint density of first $\vZ_i$, then $\vX_i$}}
-{\text{joint density of first $\vX_i$, then $\vZ_i$}}\right\}
 \]</span></p></li>
 <li><p>Set <span class="math inline">\(\vX_{i+1}=\vZ_i\)</span> if <span class="math inline">\(V_i\le\alpha(\vX_i,\vZ_i)\)</span><br>Otherwise set <span class="math inline">\(\vX_{i+1}=\vX_i\)</span></p></li>
 </ol>
@@ -895,7 +892,7 @@ X_0=X_1=0,
 <section class="slide level2">
 
 <h3 id="why-the-acceptance-ratio-works">Why the acceptance ratio works</h3>
-<p>The ratio compares the two directions of a proposed transition:</p>
+<p>Compare the <span class="alert">target-weighted proposal flows</span> in the reverse and forward directions</p>
 <p><span class="math display">\[
 \frac{\widetilde\varrho_{\mathrm{tar}}(\vZ_i)\varrho_{\mathrm{prop}}(\vX_i\mid \vZ_i)}
 {\widetilde\varrho_{\mathrm{tar}}(\vX_i)\varrho_{\mathrm{prop}}(\vZ_i\mid \vX_i)}
@@ -904,15 +901,15 @@ X_0=X_1=0,
 {\text{target weight at $\vX_i$}\times\text{forward proposal}}
 \]</span></p>
 <ul>
-<li>Moves toward higher target density are favored</li>
-<li>Asymmetric proposals are corrected by the proposal-density ratio</li>
+<li>With a symmetric proposal, accept every uphill move</li>
+<li>With an asymmetric proposal, a low return-proposal density can make an uphill move unlikely</li>
 <li>The unknown factor relating <span class="math inline">\(\widetilde\varrho_{\mathrm{tar}}\)</span> to the target cancels</li>
 </ul>
 <div class="key-point">
 <p>Detailed balance preserves the target; convergence from the starting state requires suitable conditions</p>
 </div>
 <aside class="notes">
-<p>Assume the target has a finite positive normalizing integral and initialize where its density is positive. A generated proposal has positive forward proposal density almost surely; a zero target or reverse-proposal density then gives acceptance probability zero. This avoids undefined zero-over-zero ratios. For all pairs with positive weights, both directional accepted flows equal min{pi(x) q(z|x), pi(z) q(x|z)}; rejected mass stays on the diagonal. Thus detailed balance implies invariance.</p>
+<p>Assume the target has a finite positive normalizing integral and initialize where its density is positive. A generated proposal has positive forward proposal density almost surely; a zero target or reverse-proposal density then gives acceptance probability zero. The target-weighted proposal flows compare hypothetical directions at equilibrium and apply at any iteration. For a fixed initial state, their weights need not describe the actual joint law of the state and proposal. Write <span class="math inline">\(q\)</span> for the proposal. For a two-state example, take target masses 0.1 at A and 0.9 at B, with proposal probabilities <span class="math inline">\(q(B\mid A)=1\)</span> and <span class="math inline">\(q(A\mid B)=0.01\)</span>. The uphill acceptance probability is <span class="math inline">\((0.9)(0.01)/0.1=0.09\)</span>, and the reverse move is always accepted. For all pairs with positive weights, both directional accepted flows equal <span class="math inline">\(\min\{\varrho_{\mathrm{tar}}(x) q(z\mid x),\varrho_{\mathrm{tar}}(z) q(x\mid z)\}\)</span>. Rejected mass stays on the diagonal. Thus detailed balance implies invariance.</p>
 <p>Invariance alone does not guarantee convergence from an arbitrary start. A standard general-state-space sufficient setting is positive Harris recurrence with invariant target and aperiodicity. The proposal must allow exploration of the target support; a chain confined to one component can preserve a target without converging to it from every start. Under the ergodic law of large numbers, averages of integrable outputs converge to their target expectation. A central limit theorem and reliable standard errors require additional conditions. Burn-in and finite-run diagnostics do not prove these properties or make retained states independent.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1090,7 +1087,7 @@ X_0=X_1=0,
 <p><span class="math display">\[
 Z\mid X_i=x\sim\Norm(x,1.4^2)
 \]</span></p>
-<div id="46437b64" class="cell" data-fig-height="5.6" data-fig-width="11.5" data-execution_count="1">
+<div id="76537406" class="cell" data-fig-height="5.6" data-fig-width="11.5" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1104,7 +1101,7 @@ Z\mid X_i=x\sim\Norm(x,1.4^2)
 
 <h3 id="separated-modes-can-trap-a-chain">Separated modes can trap a chain</h3>
 <p>Same mixture weights and widths; move the means to <span class="math inline">\(-5\)</span> and <span class="math inline">\(5\)</span><br> Keep <span class="math inline">\(Z\mid X_i=x\sim\Norm(x,1.4^2)\)</span>; start one chain in each mode</p>
-<div id="a3b99455" class="cell" data-fig-height="4.4" data-fig-width="11.5" data-execution_count="2">
+<div id="9874a537" class="cell" data-fig-height="4.4" data-fig-width="11.5" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1139,6 +1136,34 @@ Z\mid X_i=x\sim\Norm(x,1.4^2)
 <div class="key-point">
 <p>Diagnose both <span class="alert">exploration</span> of the full state space and <span class="alert">concentration</span> in high-density regions</p>
 </div>
+</section>
+<section class="slide level2">
+
+<h3 id="mcmc-standard-error">Monte Carlo error of a chain average</h3>
+<p>For stationary <span class="math inline">\(Y_i=f(\vX_i)\)</span> with absolutely summable autocorrelations, let <span class="math inline">\(\rho_k=\corr(Y_0,Y_k)\)</span> and average <span class="math inline">\(m\)</span> retained values</p>
+<p><span class="math display">\[\begin{align*}
+\tau_f&amp;=1+2\sum_{k=1}^{\infty}\rho_k
+&amp;\var(\overline Y_m)&amp;\approx\frac{\var(Y_0)\tau_f}{m}
+\end{align*}\]</span></p>
+<p>Suppose <span class="math inline">\(m=900\)</span>, the sample SD is <span class="math inline">\(3\)</span>, and <span class="math inline">\(\widehat{\tau}_f=4\)</span></p>
+<ul>
+<li>The estimated effective sample size for this <span class="math inline">\(f\)</span> is <span class="math inline">\(900/4=225\)</span></li>
+<li>The estimated Monte Carlo standard error of the mean is <span class="math inline">\(3/\sqrt{225}=0.20\)</span></li>
+</ul>
+<p><a href="https://github.com/fjhickernell/MATH565Fall2026/blob/main/notebooks/sampling/MetropolisHastings.ipynb">Companion notebook</a> — “Autocorrelation and effective sample information”</p>
+<aside class="notes">
+<p>Assume a finite, nonzero marginal variance and absolutely summable lag correlations. The exact stationary variance of the sample mean is <span class="math inline">\(\var(Y_0)\bigl[1+2\sum_{k=1}^{m-1}(1-k/m)\rho_k\bigr]/m\)</span>. Dropping the taper and extending the sum gives the large-<span class="math inline">\(m\)</span> approximation. Estimate the long-run variance with batch means or a suitable autocorrelation estimator. Effective sample size is specific to f.&nbsp;In this illustrative example, using the IID formula would give 0.10. If the chain samples a posterior, the sample SD of 3 describes posterior spread in f(X), while 0.20 describes simulation uncertainty in its estimated mean. Check exploration across chains because within-mode autocorrelations can miss an unexplored mode. Confidence intervals also require an appropriate Markov chain central limit theorem.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2">
 
@@ -1483,16 +1508,16 @@ D_{\mathrm{unb}}^2\!\left(\{\vx_i^{(F)}\}_{i=0}^{m-1},\{\vx_j^{(G)}\}_{j=0}^{n-1
 
 <h3 id="how-small-should-discrepancy-be">How small should discrepancy be?</h3>
 <p><span class="alert">Zero is the ideal</span>; no universal acceptable cutoff</p>
-<p>For a fixed target <span class="math inline">\(F_{\mathrm{tar}}\)</span> and kernel <span class="math inline">\(K\)</span>, normalize by the <span class="alert">no-sample error</span>:</p>
+<p>Use the rule that returns zero as a baseline when its error <span class="math inline">\(D_0\)</span> is positive</p>
 <p><span class="math display">\[\begin{align*}
 D_0^2&amp;=\int_{\mathcal X^2}K(\vx,\vx')\,\dif F_{\mathrm{tar}}(\vx)\,\dif F_{\mathrm{tar}}(\vx')&gt;0,
 &amp;\qquad D_{\mathrm{rel},n}^2&amp;=\frac{D^2(F_{\mathrm{tar}},\{\vx_i\}_{i=0}^{n-1};K)}{D_0^2}
 \end{align*}\]</span></p>
 <ul>
-<li><span class="math inline">\(D_{\mathrm{rel},n}^2&lt;1\)</span>: improvement over estimating the integral by zero</li>
+<li><span class="math inline">\(D_{\mathrm{rel},n}^2&lt;1\)</span> improves the <a href="#/worst-case-integration-error">worst-case error</a> over functions of kernel norm at most one</li>
 <li>Removes overall kernel amplitude; <span class="alert">length scale and kernel shape still matter</span></li>
 <li>No guaranteed <span class="math inline">\([0,1]\)</span> range; compare samples using the <span class="alert">same target and kernel</span></li>
-<li>Study decay with <span class="math inline">\(n\)</span>: IID has <span class="math inline">\(\Ex[D_n^2]=C_K/n\)</span>, hence root mean squared discrepancy <span class="math inline">\(\Order(n^{-1/2})\)</span></li>
+<li>For IID target draws with <span class="math inline">\(\Ex[K(\vX,\vX)]&lt;\infty\)</span>, RMS discrepancy is <span class="math inline">\(\Order(n^{-1/2})\)</span></li>
 </ul>
 <div class="key-point">
 <p>Look for decreasing discrepancy and its <span class="alert">asymptotic rate</span>, together with the integration accuracy needed</p>
@@ -1500,6 +1525,7 @@ D_0^2&amp;=\int_{\mathcal X^2}K(\vx,\vx')\,\dif F_{\mathrm{tar}}(\vx)\,\dif F_{\
 <aside class="notes">
 <p>The empty sample is not a probability distribution: <span class="math inline">\(D_0\)</span> means the RKHS worst-case error of the zero quadrature rule, equivalently comparison with the zero measure. It is also the prior standard deviation of the integral under the zero-mean GP model. This normalization requires <span class="math inline">\(0&lt;D_0^2&lt;\infty\)</span>; a kernel centered with respect to the target can have <span class="math inline">\(D_0=0\)</span> and cannot use this ratio.</p>
 <p>Multiplying <span class="math inline">\(K\)</span> by a positive constant multiplies both squared errors by that constant, so it cancels. Changing length scale changes which functions and spatial differences matter; normalization cannot remove that dependence. A relative squared discrepancy of <span class="math inline">\(0.01\)</span> corresponds to a discrepancy of <span class="math inline">\(0.1\)</span> times the no-sample error. It does not imply 1 percent relative error for every integrand. For a particular <span class="math inline">\(f\)</span>, use the bound <span class="math inline">\(D_n\norm{f}_{\mathcal H_K}\)</span> and an application-specific tolerance.</p>
+<p>For the uniform target on <span class="math inline">\([-1,1]\)</span>, the kernel <span class="math inline">\(K(x,y)=1+xy\)</span> and one node at <span class="math inline">\(1/2\)</span> give <span class="math inline">\(D_0^2=1\)</span> and <span class="math inline">\(D_n^2=1/4\)</span>. The zero rule integrates <span class="math inline">\(f(x)=x\)</span> exactly, and the one-node rule errs by <span class="math inline">\(1/2\)</span>. Under the zero-mean random-function model, the comparison also holds for RMS error averaged over functions.</p>
 <p>Zero discrepancy means equal kernel mean embeddings; identifying equal probability distributions additionally requires a characteristic kernel. For IID sampling the later <a href="#/what-the-kernel-controls">“What the kernel controls” slide</a> gives the exact <span class="math inline">\(C_K/n\)</span> expectation when the kernel moments are finite. This is a mean-square benchmark, not monotone decay on every realization. MCMC dependence changes the constant and may affect the rate without suitable mixing assumptions. A finite independent reference sample adds error: increase its size as well when studying decay, rather than interpreting a fixed-reference error floor as a failure to converge. Do not choose length scales simply to minimize the displayed discrepancy. The off-diagonal estimator can be negative and is not itself a squared norm.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1753,7 +1779,7 @@ f&amp;\longmapsto\int_{\mathcal X}f(\vx)\,\dif F_{\mathrm{tar}}(\vx)-\frac1n\sum
 </ul></li>
 <li>In the average-case setting, hyperparameters may be estimated by empirical Bayes or maximum likelihood</li>
 </ul>
-<p>For IID <span class="math inline">\(\vX_i\sim F_{\mathrm{tar}}\)</span>,</p>
+<p>For IID <span class="math inline">\(\vX_i\sim F_{\mathrm{tar}}\)</span> with <span class="math inline">\(\Ex[K(\vX_i,\vX_i)]&lt;\infty\)</span>,</p>
 <p><span class="math display">\[
 \Ex\!\left[D^2(F_{\mathrm{tar}},\{\vX_i\}_{i=0}^{n-1};K)\right]
 =\frac1n\left\{
@@ -2060,7 +2086,7 @@ K_{\mathrm{Stein}}(\vx,\vx')
 <td style="text-align: left;"><span class="alert">MCMC</span> when direct posterior sampling is difficult; mixing still matters</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Queueing: waiting / blocking</td>
+<td style="text-align: left;">Queueing: waiting / finite-capacity blocking</td>
 <td style="text-align: left;">Arrival and departure order; interactions at individual events</td>
 <td style="text-align: left;"><span class="alert">Event-driven simulation</span> of the system’s Markov state; no fixed fine time grid</td>
 </tr>
@@ -2196,7 +2222,7 @@ L(m,\sigma^2;\vy_{\mathrm{obs}})
 <li>The evidence <span class="math inline">\(\varrho_D(y_{\mathrm{obs}})\)</span> depends only on the observed data</li>
 <li>MCMC needs only the <span class="alert">unnormalized posterior</span></li>
 <li>Target samples <span class="math inline">\(X_i=\Theta_i\)</span> represent <span class="math inline">\(\varrho_{\mathrm{post}}(\cdot\mid y_{\mathrm{obs}})\)</span></li>
-<li>For a summary <span class="math inline">\(Y_i=f(X_i)\)</span>, estimate <span class="math inline">\(\mu=\Ex_{\mathrm{post}}[f(X)]\)</span> by averaging</li>
+<li>For <span class="math inline">\(Y_i=f(X_i)\)</span>, estimate <span class="math inline">\(\mu=\Ex_{\mathrm{post}}[f(X)]\)</span> by averaging and <a href="#/mcmc-standard-error">assess its Monte Carlo error</a></li>
 <li>Posterior quantiles and credible intervals use the sampled distribution</li>
 <li>Optimization of the unnormalized posterior yields a maximum a posteriori estimate</li>
 </ul>
@@ -2749,7 +2775,7 @@ D_{k}^{\mathrm{arr}}-t\mid D_{k}^{\mathrm{arr}}&gt;t\sim\Exp(\lambda)
 <li><a href="#/bayesian-inference">Bayesian inference</a>: MCMC samples complicated posteriors known only up to normalization</li>
 <li>Kernel discrepancy compares distributions and measures both <span class="alert">worst-case</span> and <span class="alert">average-case integration error</span></li>
 <li>The kernel specifies which distributional differences and integrand features matter</li>
-<li><a href="#/queueing-systems">Queueing</a>: simulate arrivals and service completions from the current state; measure customer time and blocking</li>
+<li><a href="#/queueing-systems">Queueing</a> measures customer time. The <a href="https://github.com/fjhickernell/MATH565Fall2026/blob/main/notebooks/applications/QueueSimulation.ipynb">finite-capacity, two-window example</a> adds downstream blocking</li>
 </ul>
 </section>
 
@@ -2760,7 +2786,7 @@ D_{k}^{\mathrm{arr}}-t\mid D_{k}^{\mathrm{arr}}&gt;t\sim\Exp(\lambda)
 <li><a href="01-introduction.html#under-random-sampling">Estimate</a> — expectations, quantiles, and uncertainty<br><a href="01-introduction.html#are-we-there-yet-revisited">Travel time</a>: how long should we allow?</li>
 <li><a href="02-generating-samples.html#from-uniformity-to-a-target-distribution">Generate</a> — transform uniform inputs into vectors and paths<br><a href="02-generating-samples.html#option-payoffs-and-prices">Option pricing</a>: average discounted payoffs</li>
 <li><a href="03-markov-chain-monte-carlo.html#the-metropolishastings-algorithm">Extend</a> — MCMC samples targets known only up to normalization<br><a href="#/bayesian-inference">Bayesian inference</a>: compute posterior summaries</li>
-<li><a href="#/queueing-systems">Simulate</a> — advance a Markov system from its current state<br><a href="#/queueing-systems">Queueing</a>: customer time and blocking</li>
+<li><a href="#/queueing-systems">Simulate</a> — advance a Markov system from its current state<br><a href="#/queueing-systems">Queueing</a>: time each customer spends waiting and in service</li>
 <li><a href="03-markov-chain-monte-carlo.html#discrepancy-as-integration-error">Assess</a> — kernel discrepancy connects distributional fit with integration error</li>
 </ul>
 <div class="key-point">

@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Fred J. Hickernell">
-  <meta name="dcterms.date" content="2026-11-25">
+  <meta name="dcterms.date" content="2026-12-01">
   <title>MATH 565 — Fall 2026</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -36,8 +36,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="05-selected-topics_files/libs/revealjs/dist/theme/quarto-a664b1983e8cc89d9c679e21ad3b654e.css">
-  <link rel="stylesheet" href="_partials/prayer-service/prayer-service.css">
+  <link rel="stylesheet" href="05-selected-topics_files/libs/revealjs/dist/theme/quarto-bf73474f6decf9d71def100f1b8f4573.css">
   <link href="05-selected-topics_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="05-selected-topics_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="05-selected-topics_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -632,28 +631,6 @@
   <div class="reveal">
     <div class="slides">
 
-<!-- One-deck lead slide; keep the normal course title immediately after it. -->
-<section id="prayer-service-invitation" class="slide level1 prayer-service-lead" data-background-color="#ffffff" data-state="prayer-service-lead-state" data-menu-title="Thanksgiving Prayer Service" aria-label="Thanksgiving Prayer Service invitation">
-  <div class="prayer-service-lead-grid">
-    <div class="prayer-service-flyer">
-      <a class="prayer-service-flyer-image" href="assets/announcements/2026-11-19-prayer-service-flyer.pdf" aria-label="Open the Thanksgiving Prayer Service flyer PDF">
-        <img src="assets/announcements/2026-11-19-prayer-service-flyer.png" alt="Thanksgiving Prayer Service: Thursday, November 19, 12:30–2:00 PM, Hermann Hall Alumni Lounge. Lunch provided. Faculty, staff, and students: everyone is welcome. Hosted by the Illinois Tech Christian Faculty and Staff group. RSVP link follows the flyer.">
-      </a>
-      <p class="prayer-service-links"><a href="assets/announcements/2026-11-19-prayer-service-flyer.pdf">Flyer PDF</a> · <a href="https://forms.cloud.microsoft/r/wvuPJuVf2i">RSVP</a></p>
-    </div>
-    <div class="prayer-service-invitation-copy">
-      <ul>
-      <li>A time to give thanks and pray for our university</li>
-      <li>All are welcome</li>
-      <li>Sandwich lunch provided at no charge</li>
-      <li>Come late or leave early if you need to</li>
-      <li>Please RSVP by Friday, November 13, so that we can prepare enough food</li>
-      <li>But if you forget to RSVP, come anyway</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
 <section id="title-slide" data-background-color="#f5f7fb" data-background-image="https://fjhickernell.github.io/MATH565Fall2026/classlib/classlib/quarto/assets/images/normal-scatter.png" data-background-position="top left" data-background-size="55%" class="quarto-title-block center">
   <h1 class="title">MATH 565 — Fall 2026</h1>
   <p class="subtitle"><span class="deck-title">Selected Topics</span></p>
@@ -666,7 +643,7 @@ Fred J. Hickernell
 </div>
 </div>
 
-  <p class="date">November 25, 2026</p>
+  <p class="date">December 1, 2026</p>
 </section>
 <section id="course-map" class="title-slide slide level1 deck-course-map center" data-tree-marker="deck-05-overview">
 <h1>Course Map</h1>
@@ -799,7 +776,7 @@ This deck
 <p><span class="alert">End-to-end time</span> determines the practical gain</p>
 </div>
 <aside class="notes">
-<p>In the saved M3 Max run, at 262144 points the Torch CPU32 generation diagnostic is 25.196 ms versus 0.719 ms for evaluation; MPS is 0.507 ms versus 0.928 ms. Evaluation alone does not explain the complete-run GPU advantage. These stage medians exclude input conversion/transfer and are not an additive breakdown of the complete runs. Timings are illustrative, machine-specific measurements. CPU and GPU core counts do not predict their speedup ratio.</p>
+<p>In the saved M3 Max run, at 262144 points the Torch CPU32 generation diagnostic is 26.491 ms versus 0.812 ms for evaluation. On MPS these stages take 0.777 ms and 0.555 ms. Evaluation alone does not explain the complete-run GPU advantage. These stage medians exclude input conversion/transfer and are not an additive breakdown of the complete runs. Timings are illustrative, machine-specific measurements. CPU and GPU core counts do not predict their speedup ratio.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -857,7 +834,7 @@ s=\frac{\operatorname{time}_{\mathrm{baseline}}(n)}{\operatorname{time}_{\mathrm
 </table>
 <p>Speedup <span class="math inline">\(s=16\)</span>: about <span class="math inline">\(1/4\)</span> of the IID RMSE, <span class="math inline">\(1/16\)</span> of the QMC bound, <span class="math inline">\(1/64\)</span> of the RQMC RMSE</p>
 <aside class="notes">
-<p>Assume negligible floating-point error and comparable variance, and ignore setup/overhead in the same-time calculation. Float32 can eventually impose a numerical error floor; the saved experiment does not locate that floor. time_baseline(n)/time_faster(n) compares the time for the same n contributions. In the throughput regime, time is approximately proportional to sample count, so speedup s permits s times as many points at the same time budget. For a model error(n) approximately A n^{-p}, the ratio is s^{-p}. Keep the sampling method, integrand, and error constant A comparable between implementations. IID uses RMSE sigma/sqrt(n); deterministic QMC uses an absolute-error bound, not RMSE over randomizations or a ratio of actual errors. The displayed QMC/RQMC powers suppress logarithmic factors and are illustrative, not universal guarantees. QMC requires the smoothness/variation assumptions of its bound and a suitable point design. Smooth-integrand RQMC rates near n^{-3/2} require an appropriate randomization, such as nested uniform scrambling of suitable digital nets; a generic random shift does not ensure that rate. For replicated RQMC, keep the number of replications fixed. The s=16 examples use the nominal powers 1/2, 1, and 3/2. This applies to single-core versus multicore CPU implementations as well as CPU versus GPU implementations; name the actual baseline in either case. Total sample count controls sampling error; batch size controls memory and throughput. At fixed batch size, speedup can level off as both runtimes become proportional to n.&nbsp;Eight replications give a noisy empirical RMSE; a lucky point does not rank precision. In the M3 fixed-n sweep, changing batches from 4096 to 262144 reduces GPU runtime from 34.22 to 3.92 ms without changing n=1048576 or its IID error law. Larger batches need not always help; choose using measurements and memory limits.</p>
+<p>Assume negligible floating-point error and comparable variance, and ignore setup/overhead in the same-time calculation. Float32 can eventually impose a numerical error floor; the saved experiment does not locate that floor. time_baseline(n)/time_faster(n) compares the time for the same n contributions. In the throughput regime, time is approximately proportional to sample count, so speedup s permits s times as many points at the same time budget. For a model error(n) approximately A n^{-p}, the ratio is s^{-p}. Keep the sampling method, integrand, and error constant A comparable between implementations. IID uses RMSE sigma/sqrt(n); deterministic QMC uses an absolute-error bound, not RMSE over randomizations or a ratio of actual errors. The displayed QMC/RQMC powers suppress logarithmic factors and are illustrative, not universal guarantees. QMC requires the smoothness/variation assumptions of its bound and a suitable point design. Smooth-integrand RQMC rates near n^{-3/2} require an appropriate randomization, such as nested uniform scrambling of suitable digital nets; a generic random shift does not ensure that rate. For replicated RQMC, keep the number of replications fixed. The s=16 examples use the nominal powers 1/2, 1, and 3/2. This applies to single-core versus multicore CPU implementations as well as CPU versus GPU implementations; name the actual baseline in either case. Total sample count controls sampling error; batch size controls memory and throughput. At fixed batch size, speedup can level off as both runtimes become proportional to n.&nbsp;Eight replications give a noisy empirical RMSE; a lucky point does not rank precision. In the M3 fixed-n sweep, changing batches from 4096 to 262144 reduces GPU runtime from 34.61 to 3.67 ms with n=1048576 and the same IID sampling design. Larger batches need not always help; choose using measurements and memory limits.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -876,14 +853,15 @@ s=\frac{\operatorname{time}_{\mathrm{baseline}}(n)}{\operatorname{time}_{\mathrm
 <ul>
 <li>Reuse one sample batch across many functions to share generation cost and expose matrix work</li>
 <li>More expectations add <span class="alert">outputs</span>; each expectation still uses the same <span class="math inline">\(n\)</span> samples</li>
-<li>Shared inputs give <span class="alert">correlated estimates</span>; their spread is not a standard error</li>
+<li>Shared inputs can correlate the estimates</li>
+<li>For <span class="math inline">\(n\ge 2\)</span> IID output vectors with finite variances and sample covariance <span class="math inline">\(S\)</span>, estimate the covariance of their means by <span class="math inline">\(S/n\)</span>. Output <span class="math inline">\(j\)</span> has estimated standard error <span class="math inline">\(\sqrt{S_{jj}/n}\)</span></li>
 <li>Batch samples and functions to bound memory; measure the useful workload and backend</li>
 </ul>
 <div class="key-point">
 <p>More outputs can improve throughput without improving accuracy per output</p>
 </div>
 <aside class="notes">
-<p>In the saved M3 Max run, 512 expectations take 56.8 ms on MPS: 16.4 times faster than NumPy CPU64, 6.3 times faster than NumPy CPU32, but only 2.0 times faster than Torch CPU32. The named baseline materially changes the conclusion. Small many-expectation timings are nonmonotone; do not infer a universal crossover or cause from three repetitions. Centers are added in order, changing the functions in the collection; mean absolute error across them is not a convergence curve. Independent whole-run replications are needed to assess sampling uncertainty. Keep the existing M3 measurements when editing prose.</p>
+<p>In the saved M3 Max run, 512 expectations take 68.1 ms on MPS: 14.92 times faster than NumPy CPU64, 5.67 times faster than NumPy CPU32, and 1.81 times faster than Torch CPU32. The named baseline materially changes the conclusion. Some speedup ratios fluctuate as outputs are added. Three repetitions give limited evidence about the crossover. Centers are added in order, changing the functions in the collection; mean absolute error across them is not a convergence curve. For IID sampling, compute the sample covariance across the n independent input rows. In this example every function has mean one. The spread across outputs does not estimate the sampling error of a particular mean. For replicated RQMC, use the variation across independent randomizations of each function’s estimate.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1596,7 +1574,7 @@ Y_\ell&amp;=f_{d_\ell}(\vX_{1:d_\ell})
 =\sum_{\ell=1}^L\mu_\ell
 \qquad\mu_\ell=\Ex(Y_\ell)
 \]</span></p>
-<p>with a remaining approximation bias <span class="math inline">\(b_L=\mu-\mu_{d_L}\)</span></p>
+<p>with omitted tail <span class="math inline">\(b_L=\mu-\mu_{d_L}\)</span> and signed estimator bias <span class="math inline">\(-b_L\)</span></p>
 <p>Many levels</p>
 <p>Extend the same mean decomposition: <span class="math inline">\(\mu_{d_L}=\sum_{\ell=1}^L\mu_\ell\)</span>, <span class="math inline">\(\mu_\ell=\Ex(Y_\ell)\)</span></p>
 <p><span class="math display">\[
@@ -1635,9 +1613,9 @@ Y_\ell&amp;=f_{d_\ell}(\vX_{1:d_\ell})
 <p><span class="math display">\[\begin{align*}
 \mu&amp;=\lim_{d\to\infty}\Ex\{f_d(\vX_{1:d})\}\\
 b_L&amp;=\mu-\mu_{d_L}
-\qquad\text{remaining approximation bias}
+\qquad\text{omitted tail}
 \end{align*}\]</span></p>
-<p>Independent unbiased level estimates give <span class="math inline">\(\Ex(\hmu)=\mu_{d_L}\)</span>, so</p>
+<p>Independent unbiased level estimates give <span class="math inline">\(\Ex(\hmu)=\mu_{d_L}\)</span> and <span class="alert">signed bias</span> <span class="math inline">\(\Ex(\hmu)-\mu=-b_L\)</span>, so</p>
 <p><span class="math display">\[
 \operatorname{MSE}(\hmu)=b_L^2+\sum_{\ell=1}^L\var(\hmu_\ell)
 \]</span></p>
@@ -1649,7 +1627,7 @@ b_L&amp;=\mu-\mu_{d_L}
 <p>At fixed <span class="math inline">\(L\)</span>, more samples cannot remove <span class="math inline">\(b_L\)</span></p>
 </div>
 <aside class="notes">
-<p>Here MSE is relative to the limiting target mu. Unbiased contribution means make the total estimate unbiased for mu_dL, not necessarily for mu. The signed difference mu-E(hmu)=b_L is the remaining approximation bias; its square enters the total MSE. The variance sum requires uncorrelated level estimates; independence is sufficient. The identity holds for unbiased IID and RQMC level estimates, with variance taken over the sampling design. For IID, Var(hmu_l)=V_l/n_l. Increasing counts at fixed L does not change the approximation bias. A convergent hierarchy permits bias reduction by refinement, but monotone decrease is not automatic; use a justified bias bound or refinement model. One small correction does not bound the omitted tail. For deterministic QMC, use the triangle inequality instead: abs(hmu-mu) &lt;= abs(b_L)+abs(hmu-mu_dL).</p>
+<p>Here MSE is relative to the limiting target mu. Unbiased contribution means make the total estimate unbiased for mu_dL, not necessarily for mu. The omitted tail mu-E(hmu)=b_L has the opposite sign to the estimator bias defined in Deck 01. Its square enters the total MSE. The variance sum requires uncorrelated level estimates; independence is sufficient. The identity holds for unbiased IID and RQMC level estimates, with variance taken over the sampling design. For IID, Var(hmu_l)=V_l/n_l. Increasing counts at fixed L does not change the approximation bias. A convergent hierarchy permits bias reduction by refinement, but monotone decrease is not automatic; use a justified bias bound or refinement model. One small correction does not bound the omitted tail. For deterministic QMC, use the triangle inequality instead: abs(hmu-mu) &lt;= abs(b_L)+abs(hmu-mu_dL).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1847,10 +1825,15 @@ A_\ell^{1/(p+1)}\$_\ell^{p/(p+1)}
 <p>Now refine the final grid as the target RMSE <span class="math inline">\(\varepsilon\)</span> shrinks to control <span class="alert">approximation bias</span></p>
 <p>Two examples: each refinement <span class="alert">halves bias</span> and makes a contribution cost <span class="math inline">\(4\times\)</span> as much</p>
 <table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Correction variance per refinement</th>
-<th style="text-align: left;">Most work</th>
+<th style="text-align: left;">Continuous allocation favors</th>
 <th style="text-align: left;"><span class="math inline">\(C(\varepsilon)\)</span></th>
 </tr>
 </thead>
@@ -1867,6 +1850,7 @@ A_\ell^{1/(p+1)}\$_\ell^{p/(p+1)}
 </tr>
 </tbody>
 </table>
+<p>At least one sample is required on the finest grid. Its cost alone is of order <span class="math inline">\(\varepsilon^{-2}\)</span> here and can dominate the realized budget in the first row</p>
 <div class="key-point">
 <p>The cost exponent depends on <span class="alert">how fast correction variance falls</span> compared with growing work and required refinement</p>
 </div>
@@ -1925,11 +1909,17 @@ A_\ell^{1/(p+1)}\$_\ell^{p/(p+1)}
 \qquad G=\beta\rho_{\operatorname{cost}}=4\beta
 \]</span></p>
 <table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
 <thead>
 <tr class="header">
 <th style="text-align: left;">Variance decay factor <span class="math inline">\(\beta\)</span></th>
 <th style="text-align: left;"><span class="math inline">\(G\)</span></th>
-<th style="text-align: left;">Most work</th>
+<th style="text-align: left;">Continuous allocation favors</th>
 <th style="text-align: left;"><span class="math inline">\(C(\varepsilon)\)</span></th>
 </tr>
 </thead>
@@ -2796,14 +2786,16 @@ q(s)=\operatorname{Loss}(\theta)+g s+\tfrac12 h s^2
 \end{equation*}\]</span></p>
 <p>At <span class="math inline">\(0\)</span>, every component loss is <span class="math inline">\(1/2\)</span>, but the gradients are <span class="alert"><span class="math inline">\(+1\)</span> and <span class="math inline">\(-1\)</span></span></p>
 <ul>
-<li>The full gradient can vanish while sampled gradients keep fluctuating</li>
-<li>Averaging <span class="math inline">\(b\)</span> independent gradients divides their noise variance by <span class="math inline">\(b\)</span></li>
-<li>Finer accuracy may need a <span class="alert">larger batch</span>, a <span class="alert">smaller rate</span>, or averaging iterates</li>
+<li>For a fresh IID batch of size <span class="math inline">\(b\)</span>, the gradient noise has variance <span class="math inline">\(1/b\)</span></li>
+<li>With step size <span class="math inline">\(\eta\)</span> fixed before the draw, the expected change in this loss is</li>
 </ul>
+<p><span class="math display">\[\Ex[\operatorname{Loss}(\theta-\eta G)-\operatorname{Loss}(\theta)\mid\theta,\eta]
+=-\eta(1-\eta/2)\theta^2+\frac{\eta^2}{2b}\]</span></p>
 <div class="key-point">
-<p>Do not wait for each sampled gradient to become zero</p>
+<p>At the minimizer the expected loss increases by <span class="math inline">\(\eta^2/(2b)\)</span>. A <span class="alert">larger batch</span> or <span class="alert">smaller step</span> reduces this increase</p>
 </div>
 <p><span id="estimating-gradient-noise"></span> <span id="smoothness-and-descent"></span> <span id="sgd-known-and-estimated-quantities"></span> <span id="expected-descent-derivation"></span> <span id="why-a-noisy-direction-can-help"></span></p>
+<p><a href="https://github.com/fjhickernell/MATH565Fall2026/blob/main/notebooks/performance/StochasticGradientDescent.ipynb">General expected-descent bound and derivation in the SGD notebook, Part 3</a></p>
 <aside class="notes">
 <p>SGD saves work when a few component gradients represent the average well. If all component loss functions are identical, every sampled gradient equals the full gradient: with the same starting point and learning rates, SGD reproduces the GD iterates while evaluating fewer components. The same holds if the losses differ only by constants independent of the parameters. Say “no sampling error” rather than “works perfectly”: appropriate learning rates and GD’s usual convergence conditions still matter.</p>
 <p>Here “similar” means that the component gradients are close to their average at the current iterate. This makes the sampling noise small; how well SGD behaves also depends on that noise relative to the full-gradient signal. Near a minimizer, even small noise can matter as the full gradient approaches zero. Similar loss values alone are insufficient: in the displayed quadratic example, every component loss equals <span class="math inline">\(1/2\)</span> at <span class="math inline">\(\theta=0\)</span>, but the component gradients are <span class="math inline">\(+1\)</span> and <span class="math inline">\(-1\)</span>.</p>
@@ -2915,7 +2907,7 @@ q(s)=\operatorname{Loss}(\theta)+g s+\tfrac12 h s^2
 <h3 id="gradient-and-stochastic-gradient-paths">Gradient and stochastic-gradient paths</h3>
 <p><span id="quadratic-component-losses"></span></p>
 <p>Toy objective: <span class="alert"><span class="math inline">\(m=2\)</span> parameters</span>, average of <span class="alert"><span class="math inline">\(N=1{,}000\)</span> loss terms</span><br> <span class="alert">Equal component-gradient work</span>: 45 GD moves versus 4,500 mini-batch moves<br> 45,000 contributions each: 1,000 per GD move; 10 per SGD move (<span class="math inline">\(b=10\)</span>)<br> Common rate <span class="math inline">\(\eta=0.5\)</span>; picture shows <span class="alert">first 60 mini-batch moves</span> (600 contributions)</p>
-<div id="06fe9f31" class="cell" data-fig-height="5.8" data-fig-width="9.5" data-execution_count="5">
+<div id="d0ac5e96" class="cell" data-fig-height="5.8" data-fig-width="9.5" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -3292,8 +3284,8 @@ p_i(\vtheta)=\Prob_{\vtheta}(Y_i=1\mid\vx_i)
 </ul>
 <aside class="notes">
 <p>One fixed dataset is generated with seed 5652105. All methods use those exact observations, lambda=.02, and the same zero initial vector. Five IID update streams assess sampling variability; five deterministic GD repeats assess machine timing. Rates are declared before the comparison: full GD 1/L and SGD .3 fixed or .3/(1+w/(.25N)). No rate-search pilot is hidden.</p>
-<p>The notebook reports all five predeclared targets: .01, .001, .0001, .00001 and .000001. This slide selects three. At each reported attained target all five repeats succeed; dashes mean zero of five. At .001 the median update contributions are 524288 for GD, 15360 for fixed mini-batches and 17408 for decaying mini-batches: about 34 and 30 times fewer for a useful answer. Saved M3 median update times are about 10.2 ms for GD, 1.5 ms for fixed mini-batches and 1.8 ms for decaying mini-batches; exact values are in the notebook. Adding the separately measured curvature/subset setup and sampled checks through that crossing gives about 13.4 ms for GD, 2.3 ms for fixed mini-batches and 2.7 ms for decaying mini-batches. Shared data preparation and reference/full-loss benchmarking are separate.</p>
-<p>At .0001, decaying mini-batches use about 2.04 passes versus GD’s 3, but update times are about 48.2 versus 15.9 ms on M3. At .000001, only GD reaches the target within the budget. Fixed-rate SGD can cross a useful target and later leave it. These are empirical optimization-loss results, not a general speed guarantee or a prediction-error comparison. Component-gradient contributions are an operation-count proxy, not complete FLOP counts.</p>
+<p>The notebook reports all five predeclared targets: .01, .001, .0001, .00001 and .000001. This slide selects three. At each reported attained target all five repeats succeed; dashes mean zero of five. At .001 the median update contributions are 524288 for GD, 15360 for fixed mini-batches and 17408 for decaying mini-batches: about 34 and 30 times fewer for a useful answer. Saved M3 median update times are 10.28 ms for GD, 1.50 ms for fixed mini-batches and 1.98 ms for decaying mini-batches. Adding the separately measured curvature/subset setup and sampled checks through that crossing gives 12.73 ms for GD, 2.28 ms for fixed mini-batches and 2.79 ms for decaying mini-batches. Shared data preparation and reference/full-loss benchmarking are separate.</p>
+<p>At .0001, decaying mini-batches use about 2.04 passes versus GD’s 3, but update times are 49.63 versus 15.78 ms on M3. At .000001, only GD reaches the target within the budget. Fixed-rate SGD can cross a useful target and later leave it. These are empirical optimization-loss results, not a general speed guarantee or a prediction-error comparison. Component-gradient contributions are an operation-count proxy, not complete FLOP counts.</p>
 <p>Every run actually stops at the same eight-pass budget. First recorded crossings are assessed retrospectively using full-loss benchmarks and the numerical reference’s residual-gradient bound; checkpoint spacing limits resolution. No online accuracy-based stop is implemented. Endpoint certification costs another full-gradient pass and is separately reported. A phase-time sum is not an implemented early-stopping runtime.</p>
 <p>The smaller N=16384, b=64, twelve-pass experiment is explicitly separated as optional notebook Part 7, a different problem. It is not needed to demonstrate the useful-versus-fine-accuracy distinction, which is already visible on this one dataset. Parts 5–6 are the main classroom route.</p>
 <style type="text/css">

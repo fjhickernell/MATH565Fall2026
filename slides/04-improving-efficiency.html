@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Fred J. Hickernell">
-  <meta name="dcterms.date" content="2026-11-25">
+  <meta name="dcterms.date" content="2026-12-01">
   <title>MATH 565 — Fall 2026</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -36,7 +36,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="04-improving-efficiency_files/libs/revealjs/dist/theme/quarto-a664b1983e8cc89d9c679e21ad3b654e.css">
+  <link rel="stylesheet" href="04-improving-efficiency_files/libs/revealjs/dist/theme/quarto-bf73474f6decf9d71def100f1b8f4573.css">
   <link href="04-improving-efficiency_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="04-improving-efficiency_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="04-improving-efficiency_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -643,7 +643,7 @@ Fred J. Hickernell
 </div>
 </div>
 
-  <p class="date">November 25, 2026</p>
+  <p class="date">December 1, 2026</p>
 </section>
 <section id="course-map" class="title-slide slide level1 deck-course-map center" data-tree-marker="deck-04-overview">
 <h1>Course Map</h1>
@@ -751,8 +751,7 @@ This deck
 <li>Change the <span class="alert">point design</span>: arrange uniform inputs before evaluating <span class="math inline">\(h\)</span></li>
 </ul>
 <div class="key-point">
-<p>Equal means <span class="alert">do not imply</span> <span class="math inline">\(g(\vZ)\stackrel d=f(\vX)\)</span></p>
-<p>Exact transport <span class="alert">implies</span> <span class="math inline">\(h(\vU) \stackrel d=g(\vZ)\)</span></p>
+<p>Equal means allow different output distributions<br> For an <span class="alert">exact transport</span> <span class="math inline">\(\vT(\vZ)\stackrel d=\vX\)</span>, choosing <span class="math inline">\(g=f\circ\vT\)</span> gives <span class="math inline">\(g(\vZ)\stackrel d=f(\vX)\)</span></p>
 </div>
 <aside class="notes">
 <p>The equality concerns expectations, not equality of individual outputs or output distributions. An alternative contribution may include importance weights, controls, or a conditional expectation. The self-normalized IS subsection later introduces a ratio estimator as a separate extension, not a fixed equal-mean contribution average. Its sampling law belongs with g. Exact transport is a useful case where the output distributions agree: if T(Z) has the target law and g=f composed with T, then g(Z) and f(X) have the same distribution. Other equal-mean contributions may change the distribution and variance. The function h includes that contribution and all transforms from the uniform input. If the input is already uniform, S is the identity and h=g. Different constructions may require different cube dimensions. Use h_f=f composed with T and h_g=g composed with S when comparing two representations; generic h avoids carrying that subscript through every QMC or RQMC formula. Low discrepancy sampling places its points on the unit cube, which explains the switch from g to h in those formulas.</p>
@@ -1898,11 +1897,7 @@ Y_{\mathrm{CMC}}=g_{\mathrm{CMC}}(\vX_{2:d})=\Ex(Y\mid \vX_{2:d})
 
 <h3 id="conditional-density-estimation">Conditional density estimation</h3>
 <p>Write the simulator on uniform inputs as <span class="math inline">\(Y=h(\vU)\)</span> with <span class="math inline">\(\vU\sim\Unif[0,1]^d\)</span></p>
-<p>Suppose <span class="math inline">\(h\)</span> is <span class="alert">strictly increasing</span> in <span class="math inline">\(u_1\)</span> and</p>
-<p><span class="math display">\[
-y=h(u_1,\vu_{2:d})\iff u_1=g(y;\vu_{2:d})
-\]</span></p>
-<p>Extend the inverse by clipping to <span class="math inline">\([0,1]\)</span> outside the conditional support<br> Then</p>
+<p>For almost every <span class="math inline">\(\vu_{2:d}\)</span>, let <span class="math inline">\(h(\cdot,\vu_{2:d})\)</span> be continuous and strictly increasing<br> Extend its inverse <span class="math inline">\(g(y;\vu_{2:d})\)</span> by <span class="math inline">\(0\)</span> below the range and <span class="math inline">\(1\)</span> above it<br> Assume this extended inverse is <span class="alert">absolutely continuous</span> in <span class="math inline">\(y\)</span></p>
 <p><span class="math display">\[\begin{align*}
 F_{Y\mid \vU_{2:d}}(y\mid \vu_{2:d})
 &amp;=\Prob\{U_1\le g(y;\vu_{2:d})\}\\
@@ -1910,7 +1905,7 @@ F_{Y\mid \vU_{2:d}}(y\mid \vu_{2:d})
 \varrho_Y(y)
 &amp;=\int_{[0,1]^{d-1}}\frac{\partial g}{\partial y}(y;\vu_{2:d})\,\dif\vu_{2:d}
 \end{align*}\]</span></p>
-<p>Thus a density value becomes an <span class="alert">expectation</span> of a conditional density</p>
+<p>Averaging <span class="alert">conditional densities</span> gives the marginal density for almost every <span class="math inline">\(y\)</span><br> Account separately for any <a href="#/asian-call-payoff-distribution">point masses</a></p>
 <aside class="notes">
 <p>Assume the clipped conditional inverse is absolutely continuous in y for almost every conditioning input. Its derivative is a conditional-density version, and averaging these nonnegative densities gives a marginal-density version by Tonelli. The identity holds almost everywhere in y; pointwise claims require a consistently chosen version and any additional regularity. Strict monotonicity alone does not guarantee absolute continuity of the inverse. A continuously differentiable h with strictly positive derivative in u_1 is a useful sufficient condition on the interior of the conditional support. An output with a conditional atom needs a separate mass term, as in the later Asian-call payoff example.</p>
 <style type="text/css">
@@ -2080,7 +2075,7 @@ F_{A\mid C}(a\mid C)&amp;=\Phi\!\left(\frac{\log(a/C)}s\right)\\
 <ul>
 <li><a href="#/antithetic-sampling">Antithetic sampling</a></li>
 <li><a href="#/iid-variance-comparison">IID variance comparison</a></li>
-<li><a href="#/latin-hypercube-sampling-in-one-dimension">Latin hypercube sampling in one dimension</a></li>
+<li><a href="#/latin-hypercube-sampling-in-one-dimension">Latin hypercube sampling in one dimension</a> (optional)</li>
 </ul>
 </section>
 <section id="antithetic-sampling" class="slide level2 tree-marker-slide" data-tree-marker="variance-probability">
@@ -2186,25 +2181,18 @@ f_o(\vA(\vx))
 <section class="slide level2">
 
 <h3 id="why-the-even-and-odd-parts-are-uncorrelated">Why the even and odd parts are uncorrelated</h3>
-<p>Distribution preservation allows replacing <span class="math inline">\(\vX\)</span> by <span class="math inline">\(\vA(\vX)\)</span> inside expectations</p>
-<p>The odd part <span class="alert">changes sign</span>:</p>
-<p><span class="math display">\[
-\Ex[f_o(\vX)]=\Ex[f_o(\vA(\vX))]
-=-\Ex[f_o(\vX)]\implies\Ex[f_o(\vX)]=0
-\]</span></p>
-<p>The even part keeps its sign, so the product also changes sign:</p>
+<p>Write <span class="math inline">\(Y_e=f_e(\vX)\)</span> and <span class="math inline">\(Y_o=f_o(\vX)\)</span><br> Replacing <span class="math inline">\(\vX\)</span> by <span class="math inline">\(\vA(\vX)\)</span> preserves its law and changes <span class="math inline">\((Y_e,Y_o)\)</span> to <span class="math inline">\((Y_e,-Y_o)\)</span></p>
+<p>The odd part and the product both <span class="alert">change sign</span>, so</p>
 <p><span class="math display">\[\begin{align*}
-\Ex[f_e(\vX)f_o(\vX)]
-&amp;=\Ex[f_e(\vA(\vX))f_o(\vA(\vX))]\\
-&amp;=-\Ex[f_e(\vX)f_o(\vX)]
-\implies\Ex[f_e(\vX)f_o(\vX)]=0
+\Ex(Y_o)&amp;=-\Ex(Y_o) &amp;\implies\quad \Ex(Y_o)&amp;=0\\
+\Ex(Y_eY_o)&amp;=-\Ex(Y_eY_o) &amp;\implies\quad \Ex(Y_eY_o)&amp;=0
 \end{align*}\]</span></p>
-<p>Now use the <span class="alert">definition of covariance</span>:</p>
-<p><span class="math display">\[\begin{multline*}
-\Ex[f_o(\vX)]=\Ex[f_e(\vX)f_o(\vX)]=0\\
-\implies\operatorname{cov}\bigl(f_e(\vX),f_o(\vX)\bigr)
-=\Ex[f_e(\vX)f_o(\vX)]-\Ex[f_e(\vX)]\Ex[f_o(\vX)]=0
-\end{multline*}\]</span></p>
+<p>The <span class="alert">covariance</span> therefore vanishes</p>
+<p><span class="math display">\[\begin{align*}
+\operatorname{cov}(Y_e,Y_o)
+&amp;=\Ex(Y_eY_o)-\Ex(Y_e)\Ex(Y_o)\\
+&amp;=0-\Ex(Y_e)\cdot 0=0
+\end{align*}\]</span></p>
 </section>
 <section class="slide level2">
 
@@ -2497,7 +2485,7 @@ U_{i\ell}=\frac{\pi_\ell(i)+V_{i\ell}}n,
 
 <h3 id="comparing-random-designs">Comparing random designs</h3>
 <p>Each design has <span class="math inline">\(n=64\)</span> points in <span class="math inline">\([0,1]^2\)</span></p>
-<div id="a73122a5" class="cell" data-fig-height="4.2" data-fig-width="11.5" data-execution_count="2">
+<div id="c62efe5b" class="cell" data-fig-height="4.2" data-fig-width="11.5" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -2515,11 +2503,12 @@ U_{i\ell}=\frac{\pi_\ell(i)+V_{i\ell}}n,
 <li><span class="alert">No</span> importance density, control variate, or conditional expectation required</li>
 <li>Can converge <span class="alert">faster</span> than IID sampling</li>
 <li>Guarantees one point in every one-dimensional <span class="alert">stratum</span></li>
+<li>In one dimension, a <a href="#/one-dimensional-lhs-variance">known derivative bound</a> gives an analytic RMSE bound</li>
 </ul>
 <h4 id="limitations">Limitations</h4>
 <ul>
 <li>The sample size is <span class="alert">fixed</span> when the design is constructed</li>
-<li>Accuracy assessment requires <span class="alert">independent</span> replications</li>
+<li>Estimate sampling variance from <span class="alert">independent</span> replications</li>
 <li>Too many replications can <span class="alert">erase</span> the efficiency gain</li>
 <li>The one-dimensional <span class="math inline">\(n^{-3/2}\)</span> RMSE guarantee does <span class="alert">not</span> extend automatically to <span class="math inline">\(d&gt;1\)</span></li>
 </ul>
@@ -2937,19 +2926,15 @@ i=(\cdots i_2i_1i_0)_b
 </div>
 
 <p><span id="why-randomize"></span></p>
-<p>Randomization aims for</p>
-<p><span class="math display">\[
-\vU_{\mathrm{rand},i}\sim\Unif[0,1]^d
-\]</span></p>
-<p>for every <span class="math inline">\(i\)</span>, while preserving low discrepancy jointly</p>
+<p>Keep low discrepancy jointly and make each point <span class="alert">uniform</span>: <span class="math inline">\(\vU_{\mathrm{rand},i}\sim\Unif[0,1]^d\)</span></p>
 <ul>
-<li><span class="alert">Random shift</span>: <span class="math inline">\(\vU_{\mathrm{rand},i}=\vu_i+\vDelta\bmod1\)</span>, especially for lattices and Kronecker sequences</li>
-<li><span class="alert">Random digital shift</span>: <span class="math inline">\(\vU_{\mathrm{rand},i}=\vu_i\oplus\vDelta\)</span>, especially for digital sequences</li>
-<li>Linear matrix or nested uniform <span class="alert">scrambling</span>, especially for digital sequences</li>
+<li>Uniform <span class="alert">random shift</span> for lattices and Kronecker designs: <span class="math inline">\(\vU_{\mathrm{rand},i}=\vu_i+\vDelta\bmod1\)</span></li>
+<li>Uniform <span class="alert">digital shift</span> for digital nets: <span class="math inline">\(\vU_{\mathrm{rand},i}=\vu_i\oplus\vDelta\)</span></li>
+<li>A linear matrix scramble fixes the origin. Add an <span class="alert">independent uniform digital shift</span>, or use nested uniform scrambling</li>
 </ul>
-<p><span class="alert">Independent</span> randomizations support error assessment without reverting to IID point placement; recall the <a href="#/variance-reduction">earlier variance and RMSE comparison</a></p>
+<p>Ideal uniform marginals avoid endpoints almost surely. Check finite-precision inputs before applying <span class="math inline">\(\Phi^{-1}\)</span><br> Use independent randomizations for <a href="#/rqmc-error-replications">replication-based error assessment</a></p>
 <aside class="notes">
-<p>Each randomized point is marginally uniform, so its sample mean is unbiased. Randomization almost surely avoids exact cube-boundary points, making Gaussian quantile transforms finite. The opening variance slide states the nearly <span class="math inline">\(\Order(n^{-3/2})\)</span> RMSE rate for sufficiently smooth integrands under nested scrambling.</p>
+<p>Use one common uniform shift for all points in a shifted run. In exact arithmetic the listed randomizations give uniform marginals, an unbiased integral estimate for integrable <span class="math inline">\(h\)</span>, and zero probability of an endpoint. A linear matrix scramble alone fixes the origin. QMCPy’s LMS DS combines the scramble with a digital shift. Finite-precision randomized generators can still return an endpoint; check the input before evaluating a Gaussian quantile. The <a href="#/variation-reduction-for-low-discrepancy-sampling">variation discussion</a> cites the nearly <span class="math inline">\(\Order(n^{-3/2})\)</span> RMSE result for suitably smooth integrands under nested uniform scrambling of digital nets.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -3068,14 +3053,14 @@ i=(\cdots i_2i_1i_0)_b
 <li><span class="alert">Optional inflation</span>: <span class="math inline">\(\gamma\ge1\)</span>; <span class="math inline">\(s_m^2\)</span> is unbiased, but <span class="math inline">\(s_m\)</span> can underestimate the true SD</li>
 <li><span class="alert">Gaussian</span> IID outputs, <span class="math inline">\(h(\vU_i)\)</span>: exact <span class="math inline">\((1-\alpha)\)</span> coverage for <span class="math inline">\(\gamma=1\)</span> at fixed <span class="math inline">\(m,n\)</span></li>
 <li><span class="alert">CLT approximation</span>: <span class="math inline">\(n\)</span> large enough for the <span class="alert">sample mean</span> to be nearly normal<br> Also need <span class="math inline">\(s_m\)</span> to approximate the true SD well</li>
-<li>QMCPy: <code>CubMCCLT</code> uses a two-stage <span class="alert">CLT</span> procedure with an inflated pilot SD</li>
+<li>QMCPy <code>CubMCCLT</code> sizes <span class="math inline">\(n\)</span> with the pilot SD and reports a <span class="math inline">\(z\)</span> radius using the inflated <span class="alert">main-sample SD</span></li>
 <li>Other IID stopping criteria exploit <span class="alert">known bounds on <span class="math inline">\(h\)</span></span>, using concentration inequalities</li>
 </ul>
 <div class="key-point">
 <p>Compare the interval radius with <span class="math inline">\(\varepsilon\)</span>; justify <span class="alert">adaptive stopping</span> separately</p>
 </div>
 <aside class="notes">
-<p>Known bounds a &lt;= h(U) &lt;= b permit distribution-free concentration bounds such as Hoeffding’s inequality. Valid sequential stopping still needs an appropriate construction, such as a confidence sequence or allocated failure probabilities across checks; a fixed-n concentration bound alone does not automatically justify repeated checks. This aside does not claim that the listed QMCPy classes implement these bounded-output alternatives. The normality assumption concerns the scalar outputs h(U_i), not the uniform inputs U_i. The pilot and main samples are independent and have the same output distribution. For normal outputs with positive variance and fixed m,n, sqrt(n)(hmu_n-mu)/s_m has a Student-t distribution with m-1 degrees of freedom: the standardized main-sample mean is normal and independent of the pilot sample variance. Thus gamma=1 gives exact coverage; a fixed gamma&gt;1 widens the interval and gives conservative coverage under these assumptions. The usual same-sample t interval instead uses s_n and n-1 degrees of freedom. The sample variance s_m^2 (ddof=1) is unbiased for sigma^2. Its square root s_m is generally biased downward by concavity and can underestimate sigma on a particular pilot sample. Optional inflation provides a cushion, but does not by itself guarantee coverage for general nonnormal outputs. For general IID outputs with finite positive variance, a studentized CLT justifies approximate coverage as both sample sizes grow. At practical finite m,n, the mean must be sufficiently close to normal and the sample SD sufficiently representative of the true SD. A large n alone does not diagnose rare tails. The normal critical value z_(1-alpha/2) is the CLT choice; the t critical value is also asymptotically valid but is not an exact finite-sample correction for nonnormal data. Neither fixed-n result automatically justifies repeatedly checking and stopping when the displayed radius first falls below epsilon. For RQMC, within-design values are dependent; replace the IID observations by independent whole-design estimates. The later replication slides give the formula and qualifications. CubMCCLT uses a normal quantile and an inflated pilot SD, not the exact fixed-n normal-data Student-t procedure. For the displayed independent-pilot interval, use scipy.stats.t.ppf(1-alpha/2, m-1) and the pilot sample SD (ddof=1); QMCPy has no separate IID Student-t stopping class in this pinned version. An RMSE target and confidence coverage are distinct error criteria. Budget exhausted does not mean tolerance met.</p>
+<p>Known bounds a &lt;= h(U) &lt;= b permit distribution-free concentration bounds such as Hoeffding’s inequality. Valid sequential stopping still needs an appropriate construction, such as a confidence sequence or allocated failure probabilities across checks; a fixed-n concentration bound alone does not automatically justify repeated checks. This aside does not claim that the listed QMCPy classes implement these bounded-output alternatives. The normality assumption concerns the scalar outputs h(U_i), not the uniform inputs U_i. The pilot and main samples are independent and have the same output distribution. For normal outputs with positive variance and fixed m,n, sqrt(n)(hmu_n-mu)/s_m has a Student-t distribution with m-1 degrees of freedom: the standardized main-sample mean is normal and independent of the pilot sample variance. Thus gamma=1 gives exact coverage; a fixed gamma&gt;1 widens the interval and gives conservative coverage under these assumptions. The usual same-sample t interval instead uses s_n and n-1 degrees of freedom. The sample variance s_m^2 (ddof=1) is unbiased for sigma^2. Its square root s_m is generally biased downward by concavity and can underestimate sigma on a particular pilot sample. Optional inflation provides a cushion, but does not by itself guarantee coverage for general nonnormal outputs. For general IID outputs with finite positive variance, a studentized CLT justifies approximate coverage as both sample sizes grow. At practical finite m,n, the mean must be sufficiently close to normal and the sample SD sufficiently representative of the true SD. A large n alone does not diagnose rare tails. The normal critical value z_(1-alpha/2) is the CLT choice; the t critical value is also asymptotically valid but is not an exact finite-sample correction for nonnormal data. Neither fixed-n result automatically justifies repeatedly checking and stopping when the displayed radius first falls below epsilon. For RQMC, within-design values are dependent; replace the IID observations by independent whole-design estimates. The later replication slides give the formula and qualifications. CubMCCLT uses an inflated pilot SD for sample sizing, then reports a normal-quantile radius with the inflated SD of the fresh main sample. For the displayed independent-pilot interval, use scipy.stats.t.ppf(1-alpha/2, m-1) and the pilot sample SD (ddof=1); QMCPy has no separate IID Student-t stopping class in this pinned version. An RMSE target and confidence coverage are distinct error criteria. Budget exhausted does not mean tolerance met.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -3285,8 +3270,7 @@ i=(\cdots i_2i_1i_0)_b
 <section class="slide level2">
 
 <h3 id="fixed-qmc-error-assessment">Error assessment for one fixed QMC design</h3>
-<p>For a <span class="alert">deterministic</span> design, assess the integration error of the fixed <span class="math inline">\(h\)</span></p>
-<p>Unknown <span class="math inline">\(\operatorname{vtn}_K(h)\)</span> prevents direct use of discrepancy <span class="math inline">\(\times\)</span> variation</p>
+<p>For deterministic nodes, discrepancy <span class="math inline">\(\times\)</span> variation bounds the error of a fixed <span class="math inline">\(h\)</span><br> Computing this bound requires a known bound on <span class="math inline">\(\operatorname{vtn}_K(h)\)</span></p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -3313,12 +3297,12 @@ i=(\cdots i_2i_1i_0)_b
 </tr>
 </tbody>
 </table>
-<p>Coefficient bounds need decay assumptions; Bayesian intervals need an integrand model<br> These classes exploit <span class="alert">matching sequences</span> for fast calculations</p>
+<p>The four classes require <span class="alert">one randomized sequence</span> with <code>replications=None</code></p>
 <div class="key-point">
-<p>A fixed design has no replication variance<br> Its error assessment needs <span class="alert">function-class assumptions</span> or an <span class="alert">integrand model</span></p>
+<p>Coefficient bounds use <span class="alert">decay assumptions</span>. Bayesian intervals use an <span class="alert">integrand model</span></p>
 </div>
 <aside class="notes">
-<p>For deterministic QMC, the discrepancy bound involves vtn_K(h), which is also generally unknown. Fourier/Walsh coefficient-decay methods can give computable bounds under stated function-class assumptions. A Bayesian credible interval instead uses an integrand model. The two groups distinguish available error-assessment routes, not mutually exclusive algorithm families. A coefficient bound can also be applied to a realized randomized design when its assumptions hold; independent replication is the additional route supplied by randomization. One fixed deterministic sequence has no randomization variance to estimate by replication. The sample variance of its individual function values does not certify integration error. Hickernell and collaborators’ data-driven Fourier/Walsh bounds exploit coefficient-decay assumptions rather than requiring the full variation as an input. Function-class assumptions justify the bounds; matching lattice or digital sequences also allow fast Fourier or Walsh coefficient calculations. Refer to the later stopping notebooks for concrete implementations. Bayesian credible intervals can use a fixed design by putting uncertainty on h; their coverage is under that model, not a randomization guarantee for an arbitrary fixed integrand. This matches the earlier average-case discussion. Generic kernel calculations can be expensive. Certain kernels paired with matching sequences give structured calculations and fast transforms, making Bayesian error assessment fast as well. Computational speed and the model assumptions supporting a credible interval are separate considerations. For IID sampling, the familiar sample variance of individual h(U_i) values divided by n estimates the variance of their mean; that calculation cannot be transferred to dependent points within an RQMC run. An RMSE target controls root mean squared error over randomizations; a confidence interval also specifies a coverage level. The target is the integral of the fixed cube integrand h. Use fixed points u_i for deterministic QMC and randomized points U_i for RQMC. The generic estimate notation is shared, but only the latter has randomization variance. A stopping procedure must supply a computable bound or interval and state the assumptions supporting it. A theoretical variation bound may be unavailable; coefficient-decay methods replace it with data-driven bounds for a specified function class. Confidence and credible intervals have different interpretations. Neither should be identified with an RMSE bound or an unconditional absolute-error guarantee. The preceding IID and RQMC slides explain sampling-based standard errors; the next slides compare concrete stopping implementations.</p>
+<p>For deterministic QMC, the discrepancy bound involves vtn_K(h), which is also generally unknown. Fourier/Walsh coefficient-decay methods can give computable bounds under stated function-class assumptions. A Bayesian credible interval instead uses an integrand model. The pinned QMCPy constructors require the matching randomized lattice or digital net, with replications=None. They reject randomize=False. The coefficient bounds and Bayesian calculations use the realized points and do not estimate an across-run sample variance. The two groups distinguish available error-assessment routes, not mutually exclusive algorithm families. A coefficient bound can also be applied to a realized randomized design when its assumptions hold; independent replication is the additional route supplied by randomization. One fixed deterministic sequence has no randomization variance to estimate by replication. The sample variance of its individual function values does not certify integration error. Hickernell and collaborators’ data-driven Fourier/Walsh bounds exploit coefficient-decay assumptions rather than requiring the full variation as an input. Function-class assumptions justify the bounds; matching lattice or digital sequences also allow fast Fourier or Walsh coefficient calculations. Refer to the later stopping notebooks for concrete implementations. Bayesian credible intervals can use a fixed design by putting uncertainty on h; their coverage is under that model, not a randomization guarantee for an arbitrary fixed integrand. This matches the earlier average-case discussion. Generic kernel calculations can be expensive. Certain kernels paired with matching sequences give structured calculations and fast transforms, making Bayesian error assessment fast as well. Computational speed and the model assumptions supporting a credible interval are separate considerations. For IID sampling, the familiar sample variance of individual h(U_i) values divided by n estimates the variance of their mean; that calculation cannot be transferred to dependent points within an RQMC run. An RMSE target controls root mean squared error over randomizations; a confidence interval also specifies a coverage level. The target is the integral of the fixed cube integrand h. Use fixed points u_i for deterministic QMC and randomized points U_i for RQMC. The generic estimate notation is shared, but only the latter has randomization variance. A stopping procedure must supply a computable bound or interval and state the assumptions supporting it. A theoretical variation bound may be unavailable; coefficient-decay methods replace it with data-driven bounds for a specified function class. Confidence and credible intervals have different interpretations. Neither should be identified with an RMSE bound or an unconditional absolute-error guarantee. The preceding IID and RQMC slides explain sampling-based standard errors; the next slides compare concrete stopping implementations.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -3708,7 +3692,7 @@ i=(\cdots i_2i_1i_0)_b
 <li>Control variates and conditioning remove variability using <span class="alert">known</span> structure</li>
 <li>Antithetic sampling and Latin hypercubes introduce useful <span class="alert">dependence</span> deliberately</li>
 <li>Low discrepancy sequences replace random <span class="alert">clustering</span> with <span class="alert">balanced</span> space filling</li>
-<li>Randomization restores <span class="alert">unbiasedness</span> and supports error estimation while retaining QMC efficiency</li>
+<li>Uniform point marginals give <span class="alert">unbiasedness</span>; independent randomizations support error estimation</li>
 </ul>
 </section></section>
 <section id="how-far-we-have-come" class="title-slide slide level1 center">
