@@ -4,6 +4,16 @@
 
 @import "tree-markers";
 
+.reveal .stork-illustration {
+  padding-top: 3.6em;
+  text-align: center;
+}
+
+/* The upper-right tree extends below the Beyond SGD title into the table area. */
+.reveal #jordan-optimization table {
+  margin-top: 4em;
+}
+
 /* The binomial transform table's first row is mathematical data, not a
    categorical header, so it should not receive the standard header fill. */
 .reveal .binomial-transform-table table thead th {

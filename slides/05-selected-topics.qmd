@@ -1,22 +1,9 @@
 ---
 title: "{{< meta course_title >}}"
 deck_id: d05
-prayer_invitation:  |
-  - A time to give thanks and pray for our university
-  - All are welcome
-  - Sandwich lunch provided at no charge
-  - Come late or leave early if you need to
-  - Please RSVP by Friday, November 13, so that we can prepare enough food
-  - But if you forget to RSVP, come anyway
 resources:
   - assets/announcements/2026-11-19-prayer-service-flyer.pdf
   - assets/announcements/2026-11-19-prayer-service-flyer.png
-format:
-  revealjs:
-    template-partials:
-      - _partials/prayer-service/title-slide.html
-    css:
-      - _partials/prayer-service/prayer-service.css
 deck_title: "{{< meta decks.d05.title >}}"
 deck_short_title: "{{< meta decks.d05.short_title >}}"
 
@@ -134,7 +121,7 @@ documented in requirements-gpu.txt.
 
 ::: {.notes}
 In the saved M3 Max run, at 262144 points the Torch CPU32 generation diagnostic
-is 25.196 ms versus 0.719 ms for evaluation; MPS is 0.507 ms versus 0.928 ms.
+is 26.491 ms versus 0.812 ms for evaluation. On MPS these stages take 0.777 ms and 0.555 ms.
 Evaluation alone does not explain the complete-run GPU advantage. These stage
 medians exclude input conversion/transfer and are not an additive breakdown
 of the complete runs. Timings are illustrative, machine-specific measurements.
@@ -196,7 +183,7 @@ throughput. At fixed batch size, speedup can level off as both runtimes become
 proportional to n. Eight replications give a noisy empirical RMSE; a lucky
 point does not rank precision.
 In the M3 fixed-n sweep, changing batches from 4096 to 262144 reduces GPU
-runtime from 34.22 to 3.92 ms without changing n=1048576 or its IID error law.
+runtime from 34.61 to 3.67 ms with n=1048576 and the same IID sampling design.
 Larger batches need not always help; choose using measurements and memory limits.
 :::
 
@@ -206,7 +193,8 @@ Larger batches need not always help; choose using measurements and memory limits
 
 - Reuse one sample batch across many functions to share generation cost and expose matrix work
 - More expectations add [outputs]{.alert}; each expectation still uses the same $n$ samples
-- Shared inputs give [correlated estimates]{.alert}; their spread is not a standard error
+- Shared inputs can correlate the estimates
+- For $n\ge 2$ IID output vectors with finite variances and sample covariance $S$, estimate the covariance of their means by $S/n$. Output $j$ has estimated standard error $\sqrt{S_{jj}/n}$
 - Batch samples and functions to bound memory; measure the useful workload and backend
 
 ::: {.key-point}
@@ -214,14 +202,17 @@ More outputs can improve throughput without improving accuracy per output
 :::
 
 ::: {.notes}
-In the saved M3 Max run, 512 expectations take 56.8 ms on MPS: 16.4 times
-faster than NumPy CPU64, 6.3 times faster than NumPy CPU32, but only 2.0 times
+In the saved M3 Max run, 512 expectations take 68.1 ms on MPS: 14.92 times
+faster than NumPy CPU64, 5.67 times faster than NumPy CPU32, and 1.81 times
 faster than Torch CPU32. The named baseline materially changes the conclusion.
-Small many-expectation timings are nonmonotone; do not infer a universal
-crossover or cause from three repetitions. Centers are added in order, changing
+Some speedup ratios fluctuate as outputs are added. Three repetitions give
+limited evidence about the crossover. Centers are added in order, changing
 the functions in the collection; mean absolute error across them is not a
-convergence curve. Independent whole-run replications are needed to assess
-sampling uncertainty. Keep the existing M3 measurements when editing prose.
+convergence curve. For IID sampling, compute the sample covariance across the
+n independent input rows. In this example every function has mean one. The
+spread across outputs does not estimate the sampling error of a particular
+mean. For replicated RQMC, use the variation across independent
+randomizations of each function's estimate.
 :::
 
 # Multilevel Monte Carlo {.tree-marker-slide tree-marker="estimation"}
@@ -962,7 +953,7 @@ $$
 \qquad\mu_\ell=\Ex(Y_\ell)
 $$
 
-with a remaining approximation bias $b_L=\mu-\mu_{d_L}$
+with omitted tail $b_L=\mu-\mu_{d_L}$ and signed estimator bias $-b_L$
 
 Many levels
 
@@ -1013,10 +1004,10 @@ For an [infinite-resolution target]{.alert}, distinguish the limit from the fine
 \begin{align*}
 \mu&=\lim_{d\to\infty}\Ex\{f_d(\vX_{1:d})\}\\
 b_L&=\mu-\mu_{d_L}
-\qquad\text{remaining approximation bias}
+\qquad\text{omitted tail}
 \end{align*}
 
-Independent unbiased level estimates give $\Ex(\hmu)=\mu_{d_L}$, so
+Independent unbiased level estimates give $\Ex(\hmu)=\mu_{d_L}$ and [signed bias]{.alert} $\Ex(\hmu)-\mu=-b_L$, so
 
 $$
 \operatorname{MSE}(\hmu)=b_L^2+\sum_{\ell=1}^L\var(\hmu_\ell)
@@ -1032,8 +1023,8 @@ At fixed $L$, more samples cannot remove $b_L$
 ::: {.notes}
 Here MSE is relative to the limiting target mu. Unbiased contribution means
 make the total estimate unbiased for mu_dL, not necessarily for mu.
-The signed difference mu-E(hmu)=b_L is the remaining approximation bias;
-its square enters the total MSE. The variance sum requires uncorrelated
+The omitted tail mu-E(hmu)=b_L has the opposite sign to the estimator bias
+defined in Deck 01. Its square enters the total MSE. The variance sum requires uncorrelated
 level estimates; independence is sufficient. The identity holds for unbiased
 IID and RQMC level estimates, with variance taken over the sampling design.
 For IID, Var(hmu_l)=V_l/n_l. Increasing counts at fixed L does not change
@@ -1313,10 +1304,12 @@ Now refine the final grid as the target RMSE $\varepsilon$ shrinks to control [a
 
 Two examples: each refinement [halves bias]{.alert} and makes a contribution cost $4\times$ as much
 
-| Correction variance per refinement | Most work | $C(\varepsilon)$ |
+| Correction variance per refinement | Continuous allocation favors | $C(\varepsilon)$ |
 |:---|:---|:---|
 | Divided by $8$ | Coarse levels | $\propto\varepsilon^{-2}$ |
 | Divided by $2$ | Fine levels | $\propto\varepsilon^{-3}$ |
+
+At least one sample is required on the finest grid. Its cost alone is of order $\varepsilon^{-2}$ here and can dominate the realized budget in the first row
 
 ::: {.key-point}
 The cost exponent depends on [how fast correction variance falls]{.alert} compared with growing work and required refinement
@@ -1357,7 +1350,7 @@ $$
 \qquad G=\beta\rho_{\operatorname{cost}}=4\beta
 $$
 
-| Variance decay factor $\beta$ | $G$ | Most work | $C(\varepsilon)$ |
+| Variance decay factor $\beta$ | $G$ | Continuous allocation favors | $C(\varepsilon)$ |
 |:---|:---|:---|:---|
 | $1/8$ | $1/2$ | Coarse levels | $\propto\varepsilon^{-2}$ |
 | $1/2$ | $2$ | Fine levels | $\propto\varepsilon^{-3}$ |
@@ -2271,12 +2264,14 @@ For $\operatorname{loss}_i(\theta)=\tfrac12(\theta-a_i)^2$, with $a_i=\pm1$ equa
 
 At $0$, every component loss is $1/2$, but the gradients are [$+1$ and $-1$]{.alert}
 
-- The full gradient can vanish while sampled gradients keep fluctuating
-- Averaging $b$ independent gradients divides their noise variance by $b$
-- Finer accuracy may need a [larger batch]{.alert}, a [smaller rate]{.alert}, or averaging iterates
+- For a fresh IID batch of size $b$, the gradient noise has variance $1/b$
+- With step size $\eta$ fixed before the draw, the expected change in this loss is
+
+$$\Ex[\operatorname{Loss}(\theta-\eta G)-\operatorname{Loss}(\theta)\mid\theta,\eta]
+=-\eta(1-\eta/2)\theta^2+\frac{\eta^2}{2b}$$
 
 ::: {.key-point}
-Do not wait for each sampled gradient to become zero
+At the minimizer the expected loss increases by $\eta^2/(2b)$. A [larger batch]{.alert} or [smaller step]{.alert} reduces this increase
 :::
 
 <span id="estimating-gradient-noise"></span>
@@ -2284,6 +2279,8 @@ Do not wait for each sampled gradient to become zero
 <span id="sgd-known-and-estimated-quantities"></span>
 <span id="expected-descent-derivation"></span>
 <span id="why-a-noisy-direction-can-help"></span>
+
+[General expected-descent bound and derivation in the SGD notebook, Part 3](https://github.com/fjhickernell/MATH565Fall2026/blob/main/notebooks/performance/StochasticGradientDescent.ipynb)
 
 ::: {.notes}
 SGD saves work when a few component gradients represent the average well.
@@ -2757,15 +2754,15 @@ and .000001. This slide selects three. At each reported attained target all
 five repeats succeed; dashes mean zero of five. At .001 the median update
 contributions are 524288 for GD, 15360 for fixed mini-batches and 17408 for
 decaying mini-batches: about 34 and 30 times fewer for a useful answer.
-Saved M3 median update times are about 10.2 ms for GD, 1.5 ms for fixed
-mini-batches and 1.8 ms for decaying mini-batches; exact values are in the notebook.
+Saved M3 median update times are 10.28 ms for GD, 1.50 ms for fixed
+mini-batches and 1.98 ms for decaying mini-batches.
 Adding the separately measured curvature/subset setup and sampled checks
-through that crossing gives about 13.4 ms for GD, 2.3 ms for fixed mini-batches
-and 2.7 ms for decaying mini-batches. Shared data
+through that crossing gives 12.73 ms for GD, 2.28 ms for fixed mini-batches
+and 2.79 ms for decaying mini-batches. Shared data
 preparation and reference/full-loss benchmarking are separate.
 
 At .0001, decaying mini-batches use about 2.04 passes versus GD's 3, but
-update times are about 48.2 versus 15.9 ms on M3. At .000001, only GD reaches the
+update times are 49.63 versus 15.78 ms on M3. At .000001, only GD reaches the
 target within the budget. Fixed-rate SGD can cross a useful target and later
 leave it. These are empirical optimization-loss results, not a general speed
 guarantee or a prediction-error comparison. Component-gradient contributions

@@ -1,6 +1,10 @@
 # Next task
 
-## Immediate next work — Assignment 6 grading and project follow-up
+## Immediate next work — December review, Assignment 6 grading and project follow-up
+
+Use the five [lecture decks](../index.qmd#course-outline) for the December 1
+and 3 reviews. The [December 1 audit](DECK-AUDIT.md#december-1-2026--all-five-fall-2026-decks)
+records the corrected examples, notebook results and presentation checks.
 
 Assignment 6 grading materials are ready in the private course workspace.
 Grade there, then follow the instructor-review and release workflow. The
@@ -468,12 +472,10 @@ The posted six bullets and November 13 RSVP date were verified. Do not repost.
 The [local HTML reference](drafts/2026-11-19-prayer-service-announcement.html)
 retains the announcement text and flyer links.
 
-Fred approved the [Selected Topics lead slide](../slides/05-selected-topics.qmd):
-full flyer on the left, personal invitation on the right, then the original
-title and Course Map. Edit `prayer_invitation: |` near the top of its source
-when needed. Original flyer files are in `slides/assets/announcements/` and
-are declared as deck resources for standalone previews. These slide changes
-are included in this Checkpoint; remote deployment/live verification remain pending.
+The November [Selected Topics](../slides/05-selected-topics.qmd) deck opened
+with the flyer and invitation. For December review, the deck opens with its
+course title and Course Map. The archived flyer remains in
+`slides/assets/announcements/` and retains its existing resource URL.
 
 ## November 10 coverage and November 12 continuation
 

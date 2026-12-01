@@ -92,8 +92,8 @@ $$
 ::: {.column width="5%"}
 :::
 
-::: {.column width="34%"}
-![](assets/images/random-variables-not-from-stork.png){fig-alt="A stork carrying a bag labeled random variable, crossed out with a large red X" style="width: 100%; clip-path: inset(7.9% 0 7.9% 0); margin: -7.9% 0;"}
+::: {.column .stork-illustration width="34%"}
+![](assets/images/random-variables-not-from-stork.png){fig-alt="A stork carrying a bag labeled random variable, crossed out with a large red X" style="width: 87%; clip-path: inset(7.9% 0); margin: -6.8% 0;"}
 :::
 :::
 
@@ -105,13 +105,7 @@ A transformation produces the [target]{.alert} distribution
 
 ## The quantile transform {.tree-marker-slide tree-marker="random-generation"}
 
-For a random design with individually uniform inputs:
-
-$$
-U_i\sim\Unif[0,1],\qquad i=0,1,\ldots
-$$
-
-For example: IID, randomized Latin hypercube, or randomized low discrepancy
+Each $U_i\sim\Unif[0,1]$: IID, randomized Latin hypercube, or randomized low discrepancy
 
 For a [target]{.alert} cumulative distribution function $F$, define
 
@@ -119,26 +113,30 @@ $$
 Q(u):=\inf\{x\in\reals:F(x)\ge u\},\qquad 0<u<1
 $$
 
-Then $Q(u)\le x \iff u\le F(x)$
-
-&nbsp;
-
-For $X:=Q(U)$
+Since $Q(u)\le x \iff u\le F(x)$, setting $X_i=Q(U_i)$ gives
 
 $$
-\Prob(X\le x)=\Prob\{Q(U)\le x\}
-=\Prob\{U\le F(x)\}=F(x)
+\Prob(X_i\le x)=\Prob\{U_i\le F(x)\}=F(x)
 $$
 
-Thus each $X_i:=Q(U_i)$ has the [target]{.alert} CDF $F$
+[IID]{.alert} inputs give IID targets; a randomized design can give dependent targets
 
-[IID]{.alert} inputs yield IID targets; other designs need not give independent targets
+Fixed nodes give [quadrature]{.alert} values without a marginal law<br>
+The unscrambled Sobol' sequence starts at zero, where $\Phi^{-1}(0)=-\infty$<br>
+For normal quantiles, use an interior-point design or justify a boundary rule for the integrand
 
-Fixed low discrepancy nodes use the same transform for [quadrature]{.alert};
-a fixed node has no target marginal law
+[Quantile examples in `GeneratingSamples`](https://github.com/fjhickernell/MATH565Fall2026/blob/main/notebooks/sampling/GeneratingSamples.ipynb)
 
-[Try the quantile-transform examples in the companion `GeneratingSamples`
-notebook](https://github.com/fjhickernell/MATH565Fall2026/blob/main/notebooks/sampling/GeneratingSamples.ipynb)
+::: {.notes}
+The course's unscrambled Sobol' net starts at the origin, which linear matrix
+scrambling alone preserves.
+An independent uniform digital shift gives uniform point marginals in the
+ideal randomized construction. The raw normal quantile at zero is negative
+infinity. The course version of QMCPy's Gaussian transform clips probabilities
+to $[\epsilon,1-\epsilon]$ for float64 machine epsilon, so its first coordinate
+at the origin is about $-8.126$. That finite value is a library convention.
+Deleting the first point can destroy net balance.
+:::
 
 ---
 
@@ -1158,8 +1156,8 @@ Using $m_d$, $M_d$, and $\mathcal A_B$ from the preceding slide:
 ::: {.option-payoff-table}
 | Contract | Discounted payoff |
 |:---|:---|
-| [Lookback]{.alert} call | $\me^{-rT}(S_d-m_d)$ |
-| [Lookback]{.alert} put | $\me^{-rT}(M_d-S_d)$ |
+| [Floating-strike lookback]{.alert} call | $\me^{-rT}(S_d-m_d)$ |
+| [Floating-strike lookback]{.alert} put | $\me^{-rT}(M_d-S_d)$ |
 | [Barrier]{.alert} call | $\me^{-rT}\max\{S_d-K,0\}\indic(\mathcal A_B)$ |
 | [Barrier]{.alert} put | $\me^{-rT}\max\{K-S_d,0\}\indic(\mathcal A_B)$ |
 :::
@@ -1238,15 +1236,16 @@ $$
 
 so $U_1$ drives
 $\lambda_1/(\lambda_1+\lambda_2)=(2+\sqrt2)/4\approx85.4\%$
-of the total marginal variance
+of the total variance of the input vector $\vX$ (the trace of $\mSigma$)
 
 - [IID inputs]{.alert}: column order does not change the distribution
 - [Low discrepancy inputs]{.alert}: column order changes which coordinate
   drives each principal direction
 
 ::: {.key-point}
-Put the largest eigenvalues first so dominant directions use the low-numbered
-coordinates, where many low discrepancy constructions are strongest
+Ordering by decreasing eigenvalues is a [heuristic]{.alert}<br>
+For $f(\vX)=\vv_2^{\mathsf T}(\vX-\vmu)$, only $U_2$ affects the payoff<br>
+Compare orderings at equal cost for the payoff of interest
 :::
 
 # More Advanced Direct Sampling {.tree-marker-slide tree-marker="random-generation"}
@@ -1322,9 +1321,9 @@ manageable invertible maps, $\vT=\vT_m\circ\cdots\circ \vT_1$
 :::
 
 ::: {.key-point}
-The density equation supplies the constraint
-
-The designer supplies the structure that makes the map solvable and useful
+An approximate map gives unweighted averages under the [fitted law]{.alert}<br>
+To estimate the target mean, account for the mismatch with the
+[change-of-variables weight]({{< meta decks.d04.file >}}#transforming-an-integral)
 :::
 
 ---

@@ -79,9 +79,8 @@ $$
 - Change the [point design]{.alert}: arrange uniform inputs before evaluating $h$
 
 ::: {.key-point}
-Equal means [do not imply]{.alert} $g(\vZ)\stackrel d=f(\vX)$
-
-Exact transport [implies]{.alert} $h(\vU) \stackrel d=g(\vZ)$
+Equal means allow different output distributions<br>
+For an [exact transport]{.alert} $\vT(\vZ)\stackrel d=\vX$, choosing $g=f\circ\vT$ gives $g(\vZ)\stackrel d=f(\vX)$
 :::
 
 ::: {.notes}
@@ -1356,14 +1355,9 @@ is analytic, estimate $\mu$ by averaging $Y_{\mathrm{CMC},i}$ instead of $Y_i$
 
 Write the simulator on uniform inputs as $Y=h(\vU)$ with $\vU\sim\Unif[0,1]^d$
 
-Suppose $h$ is [strictly increasing]{.alert} in $u_1$ and
-
-$$
-y=h(u_1,\vu_{2:d})\iff u_1=g(y;\vu_{2:d})
-$$
-
-Extend the inverse by clipping to $[0,1]$ outside the conditional support<br>
-Then
+For almost every $\vu_{2:d}$, let $h(\cdot,\vu_{2:d})$ be continuous and strictly increasing<br>
+Extend its inverse $g(y;\vu_{2:d})$ by $0$ below the range and $1$ above it<br>
+Assume this extended inverse is [absolutely continuous]{.alert} in $y$
 
 \begin{align*}
 F_{Y\mid \vU_{2:d}}(y\mid \vu_{2:d})
@@ -1373,7 +1367,8 @@ F_{Y\mid \vU_{2:d}}(y\mid \vu_{2:d})
 &=\int_{[0,1]^{d-1}}\frac{\partial g}{\partial y}(y;\vu_{2:d})\,\dif\vu_{2:d}
 \end{align*}
 
-Thus a density value becomes an [expectation]{.alert} of a conditional density
+Averaging [conditional densities]{.alert} gives the marginal density for almost every $y$<br>
+Account separately for any [point masses](#asian-call-payoff-distribution)
 
 ::: {.notes}
 Assume the clipped conditional inverse is absolutely continuous in y
@@ -1584,7 +1579,7 @@ dependent inputs.
 
 - [Antithetic sampling](#antithetic-sampling)
 - [IID variance comparison](#iid-variance-comparison)
-- [Latin hypercube sampling in one dimension](#latin-hypercube-sampling-in-one-dimension)
+- [Latin hypercube sampling in one dimension](#latin-hypercube-sampling-in-one-dimension) (optional)
 
 ## Antithetic sampling {.tree-marker-slide tree-marker="variance-probability"}
 
@@ -1701,31 +1696,23 @@ their product, so the next slide's expectations are well defined.
 
 ### Why the even and odd parts are uncorrelated
 
-Distribution preservation allows replacing $\vX$ by $\vA(\vX)$ inside expectations
+Write $Y_e=f_e(\vX)$ and $Y_o=f_o(\vX)$<br>
+Replacing $\vX$ by $\vA(\vX)$ preserves its law and changes $(Y_e,Y_o)$ to $(Y_e,-Y_o)$
 
-The odd part [changes sign]{.alert}:
-
-$$
-\Ex[f_o(\vX)]=\Ex[f_o(\vA(\vX))]
-=-\Ex[f_o(\vX)]\implies\Ex[f_o(\vX)]=0
-$$
-
-The even part keeps its sign, so the product also changes sign:
+The odd part and the product both [change sign]{.alert}, so
 
 \begin{align*}
-\Ex[f_e(\vX)f_o(\vX)]
-&=\Ex[f_e(\vA(\vX))f_o(\vA(\vX))]\\
-&=-\Ex[f_e(\vX)f_o(\vX)]
-\implies\Ex[f_e(\vX)f_o(\vX)]=0
+\Ex(Y_o)&=-\Ex(Y_o) &\implies\quad \Ex(Y_o)&=0\\
+\Ex(Y_eY_o)&=-\Ex(Y_eY_o) &\implies\quad \Ex(Y_eY_o)&=0
 \end{align*}
 
-Now use the [definition of covariance]{.alert}:
+The [covariance]{.alert} therefore vanishes
 
-\begin{multline*}
-\Ex[f_o(\vX)]=\Ex[f_e(\vX)f_o(\vX)]=0\\
-\implies\operatorname{cov}\bigl(f_e(\vX),f_o(\vX)\bigr)
-=\Ex[f_e(\vX)f_o(\vX)]-\Ex[f_e(\vX)]\Ex[f_o(\vX)]=0
-\end{multline*}
+\begin{align*}
+\operatorname{cov}(Y_e,Y_o)
+&=\Ex(Y_eY_o)-\Ex(Y_e)\Ex(Y_o)\\
+&=0-\Ex(Y_e)\cdot 0=0
+\end{align*}
 
 ---
 
@@ -2043,11 +2030,12 @@ plt.show()
 - [No]{.alert} importance density, control variate, or conditional expectation required
 - Can converge [faster]{.alert} than IID sampling
 - Guarantees one point in every one-dimensional [stratum]{.alert}
+- In one dimension, a [known derivative bound](#one-dimensional-lhs-variance) gives an analytic RMSE bound
 
 #### Limitations
 
 - The sample size is [fixed]{.alert} when the design is constructed
-- Accuracy assessment requires [independent]{.alert} replications
+- Estimate sampling variance from [independent]{.alert} replications
 - Too many replications can [erase]{.alert} the efficiency gain
 - The one-dimensional $n^{-3/2}$ RMSE guarantee does [not]{.alert} extend automatically to $d>1$
 
@@ -2302,27 +2290,25 @@ A high-dimensional design is built by optimizing [one coordinate]{.alert} at a t
 
 <span id="why-randomize"></span>
 
-Randomization aims for
+Keep low discrepancy jointly and make each point [uniform]{.alert}: $\vU_{\mathrm{rand},i}\sim\Unif[0,1]^d$
 
-$$
-\vU_{\mathrm{rand},i}\sim\Unif[0,1]^d
-$$
+- Uniform [random shift]{.alert} for lattices and Kronecker designs: $\vU_{\mathrm{rand},i}=\vu_i+\vDelta\bmod1$
+- Uniform [digital shift]{.alert} for digital nets: $\vU_{\mathrm{rand},i}=\vu_i\oplus\vDelta$
+- A linear matrix scramble fixes the origin. Add an [independent uniform digital shift]{.alert}, or use nested uniform scrambling
 
-for every $i$, while preserving low discrepancy jointly
-
-- [Random shift]{.alert}: $\vU_{\mathrm{rand},i}=\vu_i+\vDelta\bmod1$, especially for lattices and Kronecker sequences
-- [Random digital shift]{.alert}: $\vU_{\mathrm{rand},i}=\vu_i\oplus\vDelta$, especially for digital sequences
-- Linear matrix or nested uniform [scrambling]{.alert}, especially for digital sequences
-
-[Independent]{.alert} randomizations support error assessment without reverting to IID
-point placement; recall the [earlier variance and RMSE comparison](#variance-reduction)
+Ideal uniform marginals avoid endpoints almost surely. Check finite-precision inputs before applying $\Phi^{-1}$<br>
+Use independent randomizations for [replication-based error assessment](#rqmc-error-replications)
 
 ::: {.notes}
-Each randomized point is marginally uniform, so its sample mean is unbiased.
-Randomization almost surely avoids exact cube-boundary points, making Gaussian
-quantile transforms finite. The opening variance slide states the nearly
-$\Order(n^{-3/2})$ RMSE rate for sufficiently smooth integrands under nested
-scrambling.
+Use one common uniform shift for all points in a shifted run. In exact arithmetic the
+listed randomizations give uniform marginals, an unbiased integral estimate
+for integrable $h$, and zero probability of an endpoint. A linear matrix
+scramble alone fixes the origin. QMCPy's LMS DS combines the scramble with
+a digital shift. Finite-precision randomized generators can still return an
+endpoint; check the input before evaluating a Gaussian quantile.
+The [variation discussion](#variation-reduction-for-low-discrepancy-sampling)
+cites the nearly $\Order(n^{-3/2})$ RMSE result for suitably smooth integrands
+under nested uniform scrambling of digital nets.
 :::
 
 ---
@@ -2435,7 +2421,7 @@ $$
 - [Gaussian]{.alert} IID outputs,  $h(\vU_i)$: exact $(1-\alpha)$ coverage for $\gamma=1$ at fixed $m,n$
 - [CLT approximation]{.alert}: $n$ large enough for the [sample mean]{.alert} to be nearly normal<br>
   Also need $s_m$ to approximate the true SD well
-- QMCPy: `CubMCCLT` uses a two-stage [CLT]{.alert} procedure with an inflated pilot SD
+- QMCPy `CubMCCLT` sizes $n$ with the pilot SD and reports a $z$ radius using the inflated [main-sample SD]{.alert}
 - Other IID stopping criteria exploit [known bounds on $h$]{.alert}, using concentration inequalities
 
 ::: {.key-point}
@@ -2471,8 +2457,9 @@ nonnormal data. Neither fixed-n result automatically justifies repeatedly
 checking and stopping when the displayed radius first falls below epsilon.
 For RQMC, within-design values are dependent; replace the IID observations
 by independent whole-design estimates. The later replication slides give
-the formula and qualifications. CubMCCLT uses a normal quantile and an
-inflated pilot SD, not the exact fixed-n normal-data Student-t procedure.
+the formula and qualifications. CubMCCLT uses an inflated pilot SD for
+sample sizing, then reports a normal-quantile radius with the inflated SD
+of the fresh main sample.
 For the displayed independent-pilot interval, use scipy.stats.t.ppf(1-alpha/2, m-1)
 and the pilot sample SD (ddof=1); QMCPy has no separate IID Student-t stopping
 class in this pinned version. An RMSE target and confidence coverage are
@@ -2704,9 +2691,8 @@ Source: [Owen (2026), Section 5.6](https://arxiv.org/html/2608.17143v1#S5.SS6).
 
 ### Error assessment for one fixed QMC design {#fixed-qmc-error-assessment}
 
-For a [deterministic]{.alert} design, assess the integration error of the fixed $h$
-
-Unknown $\operatorname{vtn}_K(h)$ prevents direct use of discrepancy $\times$ variation
+For deterministic nodes, discrepancy $\times$ variation bounds the error of a fixed $h$<br>
+Computing this bound requires a known bound on $\operatorname{vtn}_K(h)$
 
 | Error assessment | QMCPy class |
 |:---|:---|
@@ -2715,12 +2701,10 @@ Unknown $\operatorname{vtn}_K(h)$ prevents direct use of discrepancy $\times$ va
 | Bayesian interval, lattice | `CubQMCBayesLatticeG` |
 | Bayesian interval, digital net | `CubQMCBayesNetG` |
 
-Coefficient bounds need decay assumptions; Bayesian intervals need an integrand model<br>
-These classes exploit [matching sequences]{.alert} for fast calculations
+The four classes require [one randomized sequence]{.alert} with `replications=None`
 
 ::: {.key-point}
-A fixed design has no replication variance<br>
-Its error assessment needs [function-class assumptions]{.alert} or an [integrand model]{.alert}
+Coefficient bounds use [decay assumptions]{.alert}. Bayesian intervals use an [integrand model]{.alert}
 :::
 
 ::: {.notes}
@@ -2728,6 +2712,10 @@ For deterministic QMC, the discrepancy bound involves vtn_K(h), which is
 also generally unknown. Fourier/Walsh coefficient-decay methods can give
 computable bounds under stated function-class assumptions. A Bayesian
 credible interval instead uses an integrand model.
+The pinned QMCPy constructors require the matching randomized lattice or
+digital net, with replications=None. They reject randomize=False. The
+coefficient bounds and Bayesian calculations use the realized points and
+do not estimate an across-run sample variance.
 The two groups distinguish available error-assessment routes, not mutually
 exclusive algorithm families. A coefficient bound can also be applied to a
 realized randomized design when its assumptions hold; independent replication
@@ -3154,7 +3142,7 @@ is wrong. This is why the large-n qualification is explicit on the slide.
 - Control variates and conditioning remove variability using [known]{.alert} structure
 - Antithetic sampling and Latin hypercubes introduce useful [dependence]{.alert} deliberately
 - Low discrepancy sequences replace random [clustering]{.alert} with [balanced]{.alert} space filling
-- Randomization restores [unbiasedness]{.alert} and supports error estimation while retaining QMC efficiency
+- Uniform point marginals give [unbiasedness]{.alert}; independent randomizations support error estimation
 
 # How Far We Have Come
 

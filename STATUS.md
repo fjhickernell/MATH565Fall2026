@@ -410,6 +410,10 @@ appropriate phase rather than appended indiscriminately.
   Full website/five-deck renders, all 18 Python cells and 634 local deck
   links/assets pass; findings are in `notes/DECK-AUDIT.md`. Instructor/visual
   review remains separate and open.
+- [x] Correct the December 1 accuracy, clarity and coverage findings across all
+  five decks and both affected notebooks. Verify every rendered screen at two
+  presentation sizes, all 713 local references and all 22 embedded Python
+  cells. [Findings and verification](notes/DECK-AUDIT.md#verification-of-the-corrected-decks)
 - [x] Render the complete website successfully from a clean local setup.
 - [x] Render the complete slide project successfully.
 - [x] Stage slide output beneath the website output and verify the combined

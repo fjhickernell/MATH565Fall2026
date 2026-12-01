@@ -17,8 +17,8 @@ include-after-body:
 
 subtitle: |
   <span class="deck-title">{{< meta deck_title >}}</span><br>
-  <span class="deck-meta">{{< meta texts.owen.short >}}, Chapters 6, 8, 11, and 15 (selected topics)<br>
-  Discrepancy: {{< meta papers.hickirsor_2026_qmc_tutorial.short >}}, Section 5</span><br>
+  <span class="deck-meta">{{< meta texts.owen.short >}}, Chs. 6, 8, 11, 15 (selections)<br>
+  {{< meta papers.hickirsor_2026_qmc_tutorial.short >}}, §5</span><br>
   <span class="deck-meta">[Assignment 4](../assignments/assignment_4.html) due Oct 7</span>
 ---
 
@@ -159,9 +159,6 @@ Start with $\widetilde\varrho_{\mathrm{tar}}(\vX_0)>0$; repeat for $i=0,\ldots,n
    \alpha(\vX_i,\vZ_i)=\min\!\left\{1,
    \frac{\widetilde\varrho_{\mathrm{tar}}(\vZ_i)\varrho_{\mathrm{prop}}(\vX_i\mid \vZ_i)}
    {\widetilde\varrho_{\mathrm{tar}}(\vX_i)\varrho_{\mathrm{prop}}(\vZ_i\mid \vX_i)}\right\}
-   =\min\!\left\{1,
-\frac{\text{joint density of first $\vZ_i$, then $\vX_i$}}
-{\text{joint density of first $\vX_i$, then $\vZ_i$}}\right\}
    $$
 
 3. Set $\vX_{i+1}=\vZ_i$ if $V_i\le\alpha(\vX_i,\vZ_i)$<br>Otherwise set
@@ -174,7 +171,7 @@ Start with $\widetilde\varrho_{\mathrm{tar}}(\vX_0)>0$; repeat for $i=0,\ldots,n
 
 ### Why the acceptance ratio works
 
-The ratio compares the two directions of a proposed transition:
+Compare the [target-weighted proposal flows]{.alert} in the reverse and forward directions
 
 $$
 \frac{\widetilde\varrho_{\mathrm{tar}}(\vZ_i)\varrho_{\mathrm{prop}}(\vX_i\mid \vZ_i)}
@@ -184,8 +181,8 @@ $$
 {\text{target weight at $\vX_i$}\times\text{forward proposal}}
 $$
 
-- Moves toward higher target density are favored
-- Asymmetric proposals are corrected by the proposal-density ratio
+- With a symmetric proposal, accept every uphill move
+- With an asymmetric proposal, a low return-proposal density can make an uphill move unlikely
 - The unknown factor relating $\widetilde\varrho_{\mathrm{tar}}$ to the target cancels
 
 ::: {.key-point}
@@ -196,9 +193,17 @@ Detailed balance preserves the target; convergence from the starting state requi
 Assume the target has a finite positive normalizing integral and initialize
 where its density is positive. A generated proposal has positive forward
 proposal density almost surely; a zero target or reverse-proposal density
-then gives acceptance probability zero. This avoids undefined zero-over-zero
-ratios. For all pairs with positive weights, both directional accepted flows
-equal min{pi(x) q(z|x), pi(z) q(x|z)}; rejected mass stays on the diagonal.
+then gives acceptance probability zero. The target-weighted proposal flows
+compare hypothetical directions at equilibrium and apply at any iteration.
+For a fixed initial state, their weights need not describe the actual joint
+law of the state and proposal. Write $q$ for the proposal. For a two-state
+example, take target masses 0.1 at A and 0.9 at B, with proposal probabilities
+$q(B\mid A)=1$ and $q(A\mid B)=0.01$.
+The uphill acceptance probability is $(0.9)(0.01)/0.1=0.09$, and the reverse
+move is always accepted. For all pairs with positive weights, both directional
+accepted flows equal
+$\min\{\varrho_{\mathrm{tar}}(x) q(z\mid x),\varrho_{\mathrm{tar}}(z) q(x\mid z)\}$.
+Rejected mass stays on the diagonal.
 Thus detailed balance implies invariance.
 
 Invariance alone does not guarantee convergence from an arbitrary start.
@@ -468,6 +473,39 @@ Useful responses include [pilot runs]{.alert}, [multiple chains]{.alert}, and [p
 
 ::: {.key-point}
 Diagnose both [exploration]{.alert} of the full state space and [concentration]{.alert} in high-density regions
+:::
+
+---
+
+### Monte Carlo error of a chain average {#mcmc-standard-error}
+
+For stationary $Y_i=f(\vX_i)$ with absolutely summable autocorrelations, let
+$\rho_k=\corr(Y_0,Y_k)$ and average $m$ retained values
+
+\begin{align*}
+\tau_f&=1+2\sum_{k=1}^{\infty}\rho_k
+&\var(\overline Y_m)&\approx\frac{\var(Y_0)\tau_f}{m}
+\end{align*}
+
+Suppose $m=900$, the sample SD is $3$, and $\widehat{\tau}_f=4$
+
+- The estimated effective sample size for this $f$ is $900/4=225$
+- The estimated Monte Carlo standard error of the mean is $3/\sqrt{225}=0.20$
+
+[Companion notebook](https://github.com/fjhickernell/MATH565Fall2026/blob/main/notebooks/sampling/MetropolisHastings.ipynb) — “Autocorrelation and effective sample information”
+
+::: {.notes}
+Assume a finite, nonzero marginal variance and absolutely summable lag
+correlations. The exact stationary variance of the sample mean is
+$\var(Y_0)\bigl[1+2\sum_{k=1}^{m-1}(1-k/m)\rho_k\bigr]/m$. Dropping the taper and
+extending the sum gives the large-$m$ approximation. Estimate the long-run
+variance with batch means or a suitable autocorrelation estimator. Effective
+sample size is specific to f. In this illustrative example, using the IID
+formula would give 0.10. If the chain samples a posterior, the sample SD of 3
+describes posterior spread in f(X), while 0.20 describes simulation
+uncertainty in its estimated mean. Check exploration across chains because
+within-mode autocorrelations can miss an unexplored mode. Confidence
+intervals also require an appropriate Markov chain central limit theorem.
 :::
 
 ---
@@ -791,17 +829,17 @@ equal the independent-pair expectation used in the proof.
 
 [Zero is the ideal]{.alert}; no universal acceptable cutoff
 
-For a fixed target $F_{\mathrm{tar}}$ and kernel $K$, normalize by the [no-sample error]{.alert}:
+Use the rule that returns zero as a baseline when its error $D_0$ is positive
 
 \begin{align*}
 D_0^2&=\int_{\mathcal X^2}K(\vx,\vx')\,\dif F_{\mathrm{tar}}(\vx)\,\dif F_{\mathrm{tar}}(\vx')>0,
 &\qquad D_{\mathrm{rel},n}^2&=\frac{D^2(F_{\mathrm{tar}},\{\vx_i\}_{i=0}^{n-1};K)}{D_0^2}
 \end{align*}
 
-- $D_{\mathrm{rel},n}^2<1$: improvement over estimating the integral by zero
+- $D_{\mathrm{rel},n}^2<1$ improves the [worst-case error](#worst-case-integration-error) over functions of kernel norm at most one
 - Removes overall kernel amplitude; [length scale and kernel shape still matter]{.alert}
 - No guaranteed $[0,1]$ range; compare samples using the [same target and kernel]{.alert}
-- Study decay with $n$: IID has $\Ex[D_n^2]=C_K/n$, hence root mean squared discrepancy $\Order(n^{-1/2})$
+- For IID target draws with $\Ex[K(\vX,\vX)]<\infty$, RMS discrepancy is $\Order(n^{-1/2})$
 
 ::: {.key-point}
 Look for decreasing discrepancy and its [asymptotic rate]{.alert}, together with the integration accuracy needed
@@ -821,6 +859,11 @@ A relative squared discrepancy of $0.01$ corresponds to a discrepancy of
 $0.1$ times the no-sample error. It does not imply 1 percent relative error
 for every integrand. For a particular $f$, use the bound $D_n\norm{f}_{\mathcal H_K}$
 and an application-specific tolerance.
+
+For the uniform target on $[-1,1]$, the kernel $K(x,y)=1+xy$ and one node at
+$1/2$ give $D_0^2=1$ and $D_n^2=1/4$. The zero rule integrates $f(x)=x$
+exactly, and the one-node rule errs by $1/2$. Under the zero-mean random-function
+model, the comparison also holds for RMS error averaged over functions.
 
 Zero discrepancy means equal kernel mean embeddings; identifying equal
 probability distributions additionally requires a characteristic kernel.
@@ -1096,7 +1139,7 @@ additional squared-bias term unless the quadrature rule integrates that mean exa
   - coordinate importance
 - In the average-case setting, hyperparameters may be estimated by empirical Bayes or maximum likelihood
 
-For IID $\vX_i\sim F_{\mathrm{tar}}$,
+For IID $\vX_i\sim F_{\mathrm{tar}}$ with $\Ex[K(\vX_i,\vX_i)]<\infty$,
 
 $$
 \Ex\!\left[D^2(F_{\mathrm{tar}},\{\vX_i\}_{i=0}^{n-1};K)\right]
@@ -1370,7 +1413,7 @@ References are given in the preceding KL and Stein slide notes.
 |:--|:--|:--|
 | Finance: European / Asian options | Finite maturity; terminal value or path average | [Direct sampling]{.alert} of model inputs → independent paths; refine time steps as needed |
 | Bayesian inference | Complicated, concentrated posterior; often known only up to normalization | [MCMC]{.alert} when direct posterior sampling is difficult; mixing still matters |
-| Queueing: waiting / blocking | Arrival and departure order; interactions at individual events | [Event-driven simulation]{.alert} of the system's Markov state; no fixed fine time grid |
+| Queueing: waiting / finite-capacity blocking | Arrival and departure order; interactions at individual events | [Event-driven simulation]{.alert} of the system's Markov state; no fixed fine time grid |
 
 - Finance: couple coarse and fine paths with [multilevel Monte Carlo](05-selected-topics.html#multilevel-monte-carlo) later
 - Barrier options: fine path detail can matter in finance too
@@ -1514,7 +1557,7 @@ Keep the sampling likelihood; now add prior information about $\theta$:
 - The evidence $\varrho_D(y_{\mathrm{obs}})$ depends only on the observed data
 - MCMC needs only the [unnormalized posterior]{.alert}
 - Target samples $X_i=\Theta_i$ represent $\varrho_{\mathrm{post}}(\cdot\mid y_{\mathrm{obs}})$
-- For a summary $Y_i=f(X_i)$, estimate $\mu=\Ex_{\mathrm{post}}[f(X)]$ by averaging
+- For $Y_i=f(X_i)$, estimate $\mu=\Ex_{\mathrm{post}}[f(X)]$ by averaging and [assess its Monte Carlo error](#mcmc-standard-error)
 - Posterior quantiles and credible intervals use the sampled distribution
 - Optimization of the unnormalized posterior yields a maximum a posteriori estimate
 
@@ -1764,7 +1807,7 @@ service.
 - [Bayesian inference](#bayesian-inference): MCMC samples complicated posteriors known only up to normalization
 - Kernel discrepancy compares distributions and measures both [worst-case]{.alert} and [average-case integration error]{.alert}
 - The kernel specifies which distributional differences and integrand features matter
-- [Queueing](#queueing-systems): simulate arrivals and service completions from the current state; measure customer time and blocking
+- [Queueing](#queueing-systems) measures customer time. The [finite-capacity, two-window example](https://github.com/fjhickernell/MATH565Fall2026/blob/main/notebooks/applications/QueueSimulation.ipynb) adds downstream blocking
 
 # How Far We Have Come
 
@@ -1773,7 +1816,7 @@ service.
 - [Estimate]({{< meta decks.d01.file >}}#under-random-sampling) — expectations, quantiles, and uncertainty<br>[Travel time]({{< meta decks.d01.file >}}#are-we-there-yet-revisited): how long should we allow?
 - [Generate]({{< meta decks.d02.file >}}#from-uniformity-to-a-target-distribution) — transform uniform inputs into vectors and paths<br>[Option pricing]({{< meta decks.d02.file >}}#option-payoffs-and-prices): average discounted payoffs
 - [Extend]({{< meta decks.d03.file >}}#the-metropolishastings-algorithm) — MCMC samples targets known only up to normalization<br>[Bayesian inference](#bayesian-inference): compute posterior summaries
-- [Simulate](#queueing-systems) — advance a Markov system from its current state<br>[Queueing](#queueing-systems): customer time and blocking
+- [Simulate](#queueing-systems) — advance a Markov system from its current state<br>[Queueing](#queueing-systems): time each customer spends waiting and in service
 - [Assess]({{< meta decks.d03.file >}}#discrepancy-as-integration-error) — kernel discrepancy connects distributional fit with integration error
 
 ::: {.key-point}

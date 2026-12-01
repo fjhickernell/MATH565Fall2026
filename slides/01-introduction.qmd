@@ -419,7 +419,7 @@ Canvas<br>Only one person per group submits the assignment
 - [Acceptance–rejection sampling](02-generating-samples.html#acceptancerejection-sampling)
 - [American option / optimal stopping](02-generating-samples.html#american-put-optimal-stopping)
 - [Antithetic sampling](04-improving-efficiency.html#antithetic-sampling)
-- [Approximation bias](05-selected-topics.html#infinite-dimensional-expectations)
+- [Approximation bias](05-selected-topics.html#multilevel-bias-budget)
 - [Asian option](02-generating-samples.html#option-payoffs-and-prices)
 - [Average-case integration error](03-markov-chain-monte-carlo.html#average-case-integration-error)
 - [Barrier option](02-generating-samples.html#lookback-and-barrier-payoffs)
@@ -474,6 +474,7 @@ Canvas<br>Only one person per group submits the assignment
 
 ::: {.columns}
 ::: {.column width="50%"}
+- [Effective sample size (MCMC)](03-markov-chain-monte-carlo.html#mcmc-standard-error)
 - [Empirical distribution function](#monte-carlo-estimates-of-properties-of-y)
 - [Empirical quantile function](#monte-carlo-estimates-of-properties-of-y)
 - [Estimate / estimator](#monte-carlo-estimates-of-properties-of-y)
@@ -487,11 +488,11 @@ Canvas<br>Only one person per group submits the assignment
 - [Gaussian copula](02-generating-samples.html#gaussian-copula-sampling)
 - [Gaussian mixture](02-generating-samples.html#gaussian-mixture-random-numbers)
 - [Gaussian process](02-generating-samples.html#gaussian-processes)
-- [Generalized inverse](#random-variables-and-distributions)
-- [Geometric Brownian motion](02-generating-samples.html#geometric-brownian-motion)
 :::
 
 ::: {.column width="50%"}
+- [Generalized inverse](#random-variables-and-distributions)
+- [Geometric Brownian motion](02-generating-samples.html#geometric-brownian-motion)
 - [Gradient](05-selected-topics.html#gradient-in-several-dimensions)
 - [Gradient descent](05-selected-topics.html#gradient-descent-update)
 - [Gradient noise](05-selected-topics.html#gradient-noise-variance)
@@ -502,7 +503,7 @@ Canvas<br>Only one person per group submits the assignment
 - [Importance sampling](04-improving-efficiency.html#importance-sampling)
 - [Independence copula](02-generating-samples.html#copula-sampling)
 - [Independence sampler](03-markov-chain-monte-carlo.html#the-independence-sampler)
-- [Independent and identically distributed (IID) sampling](#sampling)
+- [Independent, identically distributed (IID)](#sampling)
 - [Independent marginals](02-generating-samples.html#independent-marginals)
 :::
 :::
@@ -564,6 +565,7 @@ Canvas<br>Only one person per group submits the assignment
 - [Normalizing flow](02-generating-samples.html#transport-maps)
 - [Optimal work allocation](05-selected-topics.html#allocating-work-optimally)
 - [Option payoff / pricing](02-generating-samples.html#option-payoffs-and-prices)
+- [Orthogonal array](#orthogonal-array-n64)
 :::
 :::
 
@@ -610,6 +612,7 @@ Canvas<br>Only one person per group submits the assignment
 - [Sample](#sampling)
 - [Sample mean](#sampling)
 - [Sample variance](#sampling)
+- [Scrambled Sobol' sequence](#scrambled-sobol-n64)
 - [Self-normalized importance sampling](04-improving-efficiency.html#self-normalized-importance-sampling)
 - [Shrinkage estimator](#shrinkage-estimators)
 - [Sklar's theorem](02-generating-samples.html#copula-sampling)
@@ -654,15 +657,17 @@ print(render_tree_marker("probability"))
 
 Let $Y:\Omega\to\mathcal{Y}\subseteq\reals$ be a [random variable]{.alert}
 
-For measurable $A\subseteq\mathcal{Y}$, $\Prob(Y\in A)$ is the probability of the
-[event]{.alert} $\{\omega\in\Omega:Y(\omega)\in A\}$
+For measurable $A\subseteq\mathcal{Y}$, the [event]{.alert} $Y\in A$ is
+$\{\omega:Y(\omega)\in A\}$
 
 \begin{align*}
-F \text{ is the }\alerttext{cumulative distribution function}\text{, } F(y)&:=\Prob(Y\le y), \;  y\in\reals, \quad\text{right-continuous}\\
-Q \text{ is the }\alerttext{quantile function}\text{, } Q(u)&:=\inf\{y\in\mathcal{Y}:F(y)\ge u\}, \; 0<u<1, \quad\text{left-continuous}\\
-& = F^{-1}(u) \text{ if $F$ is continuous and strictly increasing} \\
+\alerttext{CDF}\quad F(y)&:=\Prob(Y\le y),\qquad y\in\reals\\
+\alerttext{Quantile}\quad Q(u)&:=\inf\{y\in\reals:F(y)\ge u\},\qquad 0<u<1\\
 \Ex[g(Y)]&:=\int_{\mathcal{Y}}g(y)\,\dif F(y)
 \end{align*}
+
+$F$ is the right-continuous [cumulative distribution function]{.alert}<br>
+$Q$ is left-continuous and equals $F^{-1}$ when $F$ is continuous and strictly increasing
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -762,7 +767,8 @@ The [Bernoulli]{.alert} distribution, $\Bern(p)$, is the case $m=1$
 Models a [memoryless waiting time]{.alert}
 
 For
-$Y\sim\Exp(\lambda)$ with $\lambda>0$ (see `scipy.stats.expon(loc=0, scale=1/lambda)`)
+$Y\sim\Exp(\lambda)$ with $\lambda>0$, set the Python variable `rate` to $\lambda$ and use
+`scipy.stats.expon(scale=1/rate)`
 
 \begin{gather*}
 \varrho(y)=
@@ -1044,17 +1050,20 @@ point estimators
 
 ### Are we there yet? Revisited
 
-For the travel-time model
+Model independent waits: train $\sim\Unif[0,20]$ minutes, taxi already there
+with probability $0.2$, otherwise an exponential wait averaging $10$ minutes
 
-1. model each uncertain waiting time
-2. generate independent trip times $Y_0,\ldots,Y_{n-1}$
-3. estimate the mean and relevant upper quantiles
-4. report Monte Carlo uncertainty with the estimates
+| Trip question | Model answer |
+|:---|:---|
+| Average time over many trips | Mean $=47+10+0.8(10)=65$ minutes |
+| Time by which 90% of trips finish | 90th percentile $\approx79.41$ minutes |
 
 ::: {.key-point}
-The question "How long should I allow?" is usually a quantile question, not
-only a mean question
+Allow [80 minutes]{.alert} for at least a 90% chance of arriving on time under this model
 :::
+
+To measure [simulation uncertainty]{.alert}, repeat independent batches at the
+same sample size and compare their estimated 90th percentiles
 
 [Companion `AreWeThereYet` notebook](https://github.com/fjhickernell/MATH565Fall2026/blob/main/notebooks/applications/AreWeThereYet.ipynb)
 
