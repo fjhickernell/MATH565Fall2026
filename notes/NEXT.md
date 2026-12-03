@@ -2,8 +2,11 @@
 
 ## Immediate next work — December review, Assignment 6 grading and project follow-up
 
-Use the five [lecture decks](../index.qmd#course-outline) for the December 1
-and 3 reviews. The [December 1 audit](DECK-AUDIT.md#december-1-2026--all-five-fall-2026-decks)
+December 3 is a student-question review. If useful, use
+[Coupling coarse and fine Brownian paths](../slides/05-selected-topics.qmd#coupled-brownian-paths)
+to connect the December 1 shared-path option example to multilevel coupling.
+The [lecture ledger](LECTURE-UPDATES.md) records the December 1 coverage and
+the verified calendar note. The [December 1 audit](DECK-AUDIT.md#december-1-2026--all-five-fall-2026-decks)
 records the corrected examples, notebook results and presentation checks.
 
 Assignment 6 grading materials are ready in the private course workspace.

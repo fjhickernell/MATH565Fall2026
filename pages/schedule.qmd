@@ -76,8 +76,8 @@ holidays, and examination details are finalized.
 
 | Week | Date | Topic | Slides / Materials |
 |---:|---|---|---|
-| 16 | Tue Dec 1 | Review, bring your questions (tentative) | |
-| | Thu Dec 3 | Review, bring your questions (tentative) | |
+| 16 | Tue Dec 1 | Reviewed kernel discrepancy, gradient descent and learning rates, exploration and exploitation in Monte Carlo tree search, and standard errors for differences of option payoffs on shared paths. | [Kernels and discrepancy](../slides/03-markov-chain-monte-carlo.html#kernels-and-discrepancy)<br>[Gradient descent and SGD](../slides/05-selected-topics.html#gd-and-sgd-compared)<br>[Monte Carlo tree search](../slides/05-selected-topics.html#choose-an-action-by-simulating-futures) |
+| | Thu Dec 3 | Review (tentative). Bring your questions. We can revisit how coupling affects the variance of a difference. | [Coupling coarse and fine Brownian paths](../slides/05-selected-topics.html#coupled-brownian-paths) |
 
 ### Final examinations
 
