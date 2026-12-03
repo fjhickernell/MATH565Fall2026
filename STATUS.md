@@ -97,6 +97,8 @@ appropriate phase rather than appended indiscriminately.
       `notes/LECTURE-UPDATES.md`; the next calendar occurrence is annotated.
     - [x] Include the historical schedule audit in the September 17 Checkpoint
       and verify the resulting remote deployment.
+    - [x] Reconcile the remaining lecture rows through the December 3 final
+      review against the recordings in the [lecture ledger](notes/LECTURE-UPDATES.md).
     - [x] Validate Quarto rendering and generated page structure.
     - [x] Inspect every monthly table at desktop and phone widths; correct
       cramped Week/Date columns and phone wrapping.

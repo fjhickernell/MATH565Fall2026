@@ -9,8 +9,8 @@
   displayed lecture materials; distinguish substantive coverage from previews
   and deferred explanations.
 
-The recording-based schedule and calendar continuation are reconciled through
-December 1. The August 18–September 17 rows retain their historical audit
+The recording-based schedule is reconciled through the final instructional
+meeting on December 3. The August 18–September 17 rows retain their historical audit
 without retroactive calendar edits.
 
 | Instructional meeting | Status | Panopto recording | Next instructional event annotated | Checked |
@@ -40,6 +40,7 @@ without retroactive calendar edits.
 | November 12, 2026 | Reconciled: SGD/logistic-regression notebook Parts 5–6, useful-accuracy work/time comparisons, learning rates and monitoring; MCTS route/game-tree and iteration overview explicitly previewed only | [Panopto](https://iit.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=f3b3b921-e222-43e1-9dc6-b500012cc9e6) | November 17, 2026, 10:00–11:15 AM America/Chicago (CST), PH 109; Illinois Tech Fred → Calendar occurrence only; resume Deck 05 Selected Topics with the MCTS decision-problem recap, “Specify a travel-time model,” “Turn simulated trips into values,” “One tree-search iteration” and exploration versus exploitation, then backup, final recommendation and notebook. Saved with Only This Event, reopened in Apple Calendar and independently verified in Fantastical | November 16, 2026 |
 | November 17, 2026 | Reconciled: travel-time MCTS through the worked ten-iteration example and final route recommendation. The notebook was left for independent exploration. Selected Topics concluded and project guidance followed. | [Panopto](https://iit.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=fef30a2a-b6b9-4b40-8e24-b50501288cf0) | November 19, 2026, 10:00–11:15 AM CST, PH 109, Illinois Tech Fred → Calendar. Optional project and course Q&A. Saved with Only This Event and verified in Apple Calendar and Fantastical. | November 17, 2026 |
 | December 1, 2026 | Reconciled from captions and the whiteboard (1:11:49). Reviewed kernel discrepancy, gradient descent and learning rates, Monte Carlo tree search, and shared-path option payoff standard errors. The review closed by relating the variance of a difference to multilevel coupling. | [Panopto](https://iit.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=eb25994c-f065-4ecf-b395-b513012592fb) | December 3, 2026, 10:00–11:15 AM CST, PH 109, Illinois Tech Fred → Calendar. Start with questions and use “Coupling coarse and fine Brownian paths” in Selected Topics if useful. Reopened in Apple Calendar and verified in Fantastical. The December 1 occurrence did not receive the note. | December 2, 2026 |
+| December 3, 2026 | Final review. Captions cover Monte Carlo estimates and error (2:33–9:04), parallel tempering (11:56), importance ratios across three sampling methods (18:33–21:17), coupled Brownian increments (21:35–30:15), and Metropolis–Hastings with unnormalized targets. The last substantive discussion compared Cholesky and PCA factors for normal sampling (44:20–50:09). The “Cholesky factorization” slide was visible at 48:20. | [Panopto](https://iit.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=96348aec-426c-4158-8cb7-b515012176dd) | No later instructional meeting. December 9 is the final examination. | December 3, 2026 |
 
 Recording evidence: Deck 02 mixture/acceptance–rejection unit-cube review
 preceded Deck 03 (33:06). Unbiased discrepancy began at 37:06; RKHS and

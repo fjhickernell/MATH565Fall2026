@@ -3,10 +3,9 @@ title: "Schedule"
 css: ../assets/css/schedule.css
 ---
 
-Classes normally meet Tuesdays and Thursdays at 10:00 AM in **PH 109**.
+Classes met Tuesdays and Thursdays at 10:00 AM in **PH 109**.
 
-This schedule is provisional and will be updated as topics, assignments,
-holidays, and examination details are finalized.
+The lecture rows record the topics covered through the final review on December 3.
 
 ### August
 
@@ -77,7 +76,7 @@ holidays, and examination details are finalized.
 | Week | Date | Topic | Slides / Materials |
 |---:|---|---|---|
 | 16 | Tue Dec 1 | Reviewed kernel discrepancy, gradient descent and learning rates, exploration and exploitation in Monte Carlo tree search, and standard errors for differences of option payoffs on shared paths. | [Kernels and discrepancy](../slides/03-markov-chain-monte-carlo.html#kernels-and-discrepancy)<br>[Gradient descent and SGD](../slides/05-selected-topics.html#gd-and-sgd-compared)<br>[Monte Carlo tree search](../slides/05-selected-topics.html#choose-an-action-by-simulating-futures) |
-| | Thu Dec 3 | Review (tentative). Bring your questions. We can revisit how coupling affects the variance of a difference. | [Coupling coarse and fine Brownian paths](../slides/05-selected-topics.html#coupled-brownian-paths) |
+| | Thu Dec 3 | Reviewed Monte Carlo estimates and their errors, parallel tempering, and the role of importance ratios in importance sampling, acceptance–rejection, and Metropolis–Hastings. Worked through coupled Brownian increments and compared Cholesky and PCA factorizations for multivariate normal sampling. | [Parallel tempering](../slides/03-markov-chain-monte-carlo.html#parallel-tempering)<br>[One importance ratio, three methods](../slides/04-improving-efficiency.html#one-importance-ratio-three-methods)<br>[Coupling coarse and fine Brownian paths](../slides/05-selected-topics.html#coupled-brownian-paths)<br>[Multivariate normal sampling](../slides/02-generating-samples.html#multivariate-normal-sampling) |
 
 ### Final examinations
 
