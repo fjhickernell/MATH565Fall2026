@@ -1,10 +1,8 @@
 # Next task
 
-## Immediate next work — Assignment 6 grading and project follow-up
+## Immediate next work — project follow-up
 
-Assignment 6 grading materials are ready in the private course workspace.
-Grade there, then follow the instructor-review and release workflow. The
-grading deadline was November 19. The November 23–24 project presentations
+The November 23–24 project presentations
 were scheduled in the [final Canvas announcement](https://iit.instructure.com/courses/25777/discussion_topics/110202).
 Check for outstanding follow-up before closing that work.
 
@@ -530,6 +528,12 @@ the updated November row and the Deck 04 title notice are verified. The
 website and five decks render, all 1,333 canonical link/asset references and
 `git diff --check` pass. Dashboard publication closeout preserves the grading
 task; native reminder reconciliation remains unverified.
+
+Canvas confirmed all Assignment 6 grades were posted on December 4.
+[Assignment 6 grades are posted](https://iit.instructure.com/courses/25777/discussion_topics/111799)
+was published to **All Sections** at **4:04 PM CST** and verified in the
+course announcement list. The Dashboard grading task is closed. Private
+grading records hold the detailed verification.
 
 ## Canvas Welcome — published November 9
 
