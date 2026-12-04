@@ -1,15 +1,6 @@
 # Next task
 
-## Immediate next work — review follow-up, Assignment 6 grading and project follow-up
-
-Check parts (c) and (d) of [Selected Topics practice set B, question 7](../assets/tests/practice/selected-topics-practice.pdf#page=3)
-and send students the explanation promised in the December 3 review.
-Both couplings give the same expected fine-minus-coarse correction. Positive
-covariance between the payoffs reduces the variance of that correction
-compared with independent payoffs. The [lecture ledger](LECTURE-UPDATES.md)
-records the semester’s final instructional meeting.
-The [December 1 audit](DECK-AUDIT.md#december-1-2026--all-five-fall-2026-decks)
-records the corrected examples, notebook results and presentation checks.
+## Immediate next work — Assignment 6 grading and project follow-up
 
 Assignment 6 grading materials are ready in the private course workspace.
 Grade there, then follow the instructor-review and release workflow. The
@@ -40,6 +31,15 @@ to **All Sections** on **November 24 at 9:13 AM CST**, fulfilling the
 [November 12 announcement](https://iit.instructure.com/courses/25777/discussion_topics/110260).
 The [announcement reference](drafts/2026-11-24-selected-topics-practice-available.html)
 preserves the posted text.
+
+On **December 4**, the revised [Question 7](../assets/tests/practice/selected-topics-practice.pdf#page=3)
+went live. The Asian call example shows how the fine and coarse Brownian steps
+determine the stock prices and payoffs. The deployed PDF matched the reviewed
+student copy. Canvas posted [Review Question 7 clarified](https://iit.instructure.com/courses/25777/discussion_topics/111765)
+to **All Sections** at **9:56 AM CST**, with the handout link and the Brownian
+bridge explanation promised in the [December 3 review](LECTURE-UPDATES.md).
+The [December 1 audit](DECK-AUDIT.md#december-1-2026--all-five-fall-2026-decks)
+records the corrected examples, notebook results and presentation checks.
 
 ## Syllabus revision — reviewer draft started November 17
 
