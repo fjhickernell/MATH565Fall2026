@@ -235,6 +235,8 @@ appropriate phase rather than appended indiscriminately.
       [Assignment 6 grades are posted](https://iit.instructure.com/courses/25777/discussion_topics/111799)
       to All Sections, December 4 at 4:04 PM CST. The Canvas announcement
       and its audience are verified. Dashboard grading action closed.
+    - [x] Post the saved Assignment 6 feedback and verify each comment in the
+      intended student's Canvas Grades view (December 5, 2026).
     - [x] Prepare Assignment 5 as Owen Exercises 8.4 and 8.20, due October 21
       at 11:59 PM Chicago; add course-page links, metadata for existing Canvas
       item 106678, and the Improving Efficiency title-slide reminder.

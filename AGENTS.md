@@ -184,10 +184,12 @@ Follow the grade-upload workflow in `AUTHOR_WORKFLOW.md`. By default, load
 grades for instructor review without publishing them. Before entering the first
 score, verify that the assignment uses manual grade posting. Obtain explicit
 instructor approval after the review before releasing grades or an announcement.
-An ordinary request to upload grades does not authorize publication. After
-loading, draft a grades-posted announcement using the grading workbook's
-general-comments tab; keep the announcement unpublished until release is approved
-and the grades are verified visible.
+An ordinary request to upload grades does not authorize publication. When the
+instructor approves posting grades from a grading workbook, release both the
+scores and the saved individual feedback, and verify both in Canvas. After
+loading, draft a grades-posted announcement using the workbook's general-comments
+tab and publish it only after approval and verification of the grade and
+feedback release.
 
 ### Assessment-release shorthand
 

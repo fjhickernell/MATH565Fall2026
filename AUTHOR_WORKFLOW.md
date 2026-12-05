@@ -376,11 +376,14 @@ scores, and feedback outside the public course repository.
    editing for clarity. Keep this draft local or otherwise unpublished; do not
    schedule an automatic release. Present the completed upload and announcement
    for review and wait for explicit publication approval.
-5. After approval, post grades, release any held feedback, and verify student
-   visibility before publishing an approved grades-posted announcement. A request
-   to draft the announcement alone does not authorize sending it. Record the
-   verified outcome in the private grading handoff without putting student data
-   into the public repository.
+5. Approval to post grades from the grading workbook covers both scores and
+   every nonblank individual feedback entry. Post them as one release. Match
+   each comment to its intended recipient and check the live recipient list
+   before using a group assignment's comment controls. Verify the posted scores
+   and confirm each saved comment appears in its recipient's Grades view before
+   publishing an approved grades-posted announcement. Approval to draft an
+   announcement is separate from approval to publish it. Record the verified
+   outcome in the private grading handoff, where student records belong.
 
 ## Adding or updating a test or examination
 
