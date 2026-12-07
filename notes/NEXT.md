@@ -837,6 +837,15 @@ was posted November 25 at 12:45 PM CST to **All Sections**. The published
 announcement links to the assignment and gives the December 9, 8:00 AM
 Chicago-time submission deadline.
 
+On December 6 at 8:36 PM CST, Canvas posted
+[Take-home final submission requirements](https://iit.instructure.com/courses/25777/discussion_topics/111888)
+to **All Sections**. The saved announcement links to the existing assignment
+and requires both executable code and a PDF containing all code and output.
+The [announcement reference](drafts/2026-12-06-take-home-final-submission-announcement.html)
+preserves the posted text. The Tests page clarification renders locally and
+has been checked at desktop and mobile widths. This checkpoint includes the
+clarification. Verify the live Tests page after GitHub Pages deploys it.
+
 ## Final-examination schedule — October 28 update
 
 The Schedule and assessment page now list the Registrar-confirmed in-class

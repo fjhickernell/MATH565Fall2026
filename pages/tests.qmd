@@ -28,15 +28,22 @@ Unless otherwise noted
 
 ## Take-Home Portion of the Final Exam
 
-The take-home portion of the final exam will be **released on Canvas on
-November 25, 2026**, the day before Thanksgiving. It contributes **35% of the
-final-exam grade**. Submit it by **December 9, 2026, at 8:00 AM
+The take-home portion of the final exam was **released on Canvas on
+November 25, 2026**. It contributes **35% of the final-exam grade**. Submit it
+by **December 9, 2026, at 8:00 AM
 America/Chicago (CST)**, the start of the in-class final.
 
 - There is no time limit other than the submission deadline.
 - Submit your files **individually** through the
-  [take-home final assignment in Canvas]({{< meta canvas.final_take_home >}}),
-  using file uploads. No hard copies are required.
+  [take-home final assignment in Canvas]({{< meta canvas.final_take_home >}}).
+  Upload **both** of the following:
+
+  - **Executable code** for your solutions, such as a runnable notebook or
+    script.
+  - **A PDF** containing all of your code and its output, including any printed
+    results, tables, and figures.
+
+  No hard copies are required.
 - You may use **AI tools** (e.g., ChatGPT) and other **inanimate resources**.
   You may **not get help from any human**, including classmates, tutors,
   friends, family, or online responders.
