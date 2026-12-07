@@ -1,10 +1,10 @@
 # Next task
 
-## Immediate next work — project follow-up
+## Immediate next work — final preparation and project grading
 
-The November 23–24 project presentations
-were scheduled in the [final Canvas announcement](https://iit.instructure.com/courses/25777/discussion_topics/110202).
-Check for outstanding follow-up before closing that work.
+Send the in-class final to the Center for Disability Resources by December 8.
+Enter project grades and check for outstanding follow-up from the
+[November 23–24 presentations](https://iit.instructure.com/courses/25777/discussion_topics/110202).
 
 ## Class schedule announcement — published November 17
 
@@ -842,9 +842,9 @@ On December 6 at 8:36 PM CST, Canvas posted
 to **All Sections**. The saved announcement links to the existing assignment
 and requires both executable code and a PDF containing all code and output.
 The [announcement reference](drafts/2026-12-06-take-home-final-submission-announcement.html)
-preserves the posted text. The Tests page clarification renders locally and
-has been checked at desktop and mobile widths. This checkpoint includes the
-clarification. Verify the live Tests page after GitHub Pages deploys it.
+preserves the posted text. The clarification is live on the
+[Tests page](https://fjhickernell.github.io/MATH565Fall2026/pages/tests.html).
+Both submission requirements and the Canvas assignment link were verified.
 
 ## Final-examination schedule — October 28 update
 
