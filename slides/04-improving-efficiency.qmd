@@ -1323,6 +1323,16 @@ if exact unbiasedness of the final IID estimator is required.
 A control variate turns [known]{.alert} expectations into information about an unknown expectation
 :::
 
+If the control mean is unknown, center the control with an [independent, unbiased estimate]{.alert}
+
+The difference has mean zero over both samples
+
+At the same IID RMSE, this can [save work]{.alert} only if control-only draws are cheaper than draws of $Y$
+
+See
+[{{< meta decks.d05.short_title >}}: two levels as a control variate]({{< meta decks.d05.file >}}#two-level-control-variate)
+for the variance and work comparison
+
 ## Conditional Monte Carlo {.tree-marker-slide tree-marker="variance-probability"}
 
 Let $V$ be a conditioning variable<br>

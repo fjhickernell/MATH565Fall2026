@@ -796,6 +796,142 @@ still need to be counted in an implemented comparison.
 
 ---
 
+### Two levels as a control variate {#two-level-control-variate}
+
+Let $\hmu_1^{(2)}$ be the coarse average on the $n_2$ paired paths
+
+$$
+\hmu(\beta_{\mathrm{CV}})
+=\underbrace{\hmu_2+\hmu_1^{(2)}}_{\text{fine average}}
+-\beta_{\mathrm{CV}}\underbrace{\bigl(\hmu_1^{(2)}-\hmu_1\bigr)}_{\text{mean-zero control}}
+$$
+
+Substituting a known $\mu_1$ for $\hmu_1$ gives the usual [control-variate estimate]({{< meta decks.d04.file >}}#control-variates)
+
+For [fixed IID counts]{.alert}, the variance-minimizing coefficient is
+
+$$
+\beta_{\mathrm{CV},*}
+=\underbrace{\frac{n_1}{n_1+n_2}}_{\text{estimated mean adjustment}}
+\underbrace{\left(1+\frac{\cov(Y_1,Y_2)}{V_1}\right)}_{\text{known-mean coefficient}}
+$$
+
+::: {.key-point}
+With good coupling and many more coarse-only paths, the best coefficient is close to one<br>
+Setting $\beta_{\mathrm{CV}}=1$ gives standard two-level Monte Carlo and [avoids fitting]{.alert}
+:::
+
+::: {.refs}
+Weighted multilevel extensions in
+[Gorodetsky et al. (2020)](https://www.alexgorodetsky.com/static/papers/gorodetsky_et_all_acv_2020.pdf#page=8)
+and [Li and Ware (2024)](https://arxiv.org/html/2405.03453v1#S2)
+:::
+
+::: {.notes}
+The $n_1$ coarse-only paths are independent of the $n_2$ paired paths. Both
+coarse averages estimate $\mu_1$, so the control has mean zero. Any fixed
+coefficient preserves unbiasedness for the mean at the fine resolution.
+Within the paired batch, $Y_1$ and $Y_2$ are evaluated on the same path.
+Setting $\beta_{\mathrm{CV}}=1$ cancels the paired coarse average, leaving
+$\hmu_1+\hmu_2$.
+
+For finite second moments and $V_1>0$, the variance is
+$\beta_{\mathrm{CV}}^2V_1/n_1+
+\var(Y_2+(1-\beta_{\mathrm{CV}})Y_1)/n_2$.
+Minimizing it gives the displayed coefficient. The adjustment shrinks the
+known-mean coefficient toward zero because $\hmu_1$ contributes sampling
+variance. The bound $|\cov(Y_1,Y_2)|/V_1\le\sqrt{V_2/V_1}$ shows why a
+small correction variance puts the known-mean coefficient close to one.
+When coarse-only paths greatly outnumber paired paths, the adjustment
+factor is also close to one. The variance gain from fitting is quadratic
+in the distance of the optimum from one, so the gain can be small and
+estimation error can erase it. Fit on an independent pilot to preserve
+unbiasedness when a fitted coefficient is worthwhile.
+For a fixed total work comparison, tune the sample counts together with the
+coefficient and include pilot work. For RQMC, use covariances of the randomized
+estimates across replications.
+
+For more levels, form one mean-zero control per coarser approximation by
+taking the difference of its averages on the two adjacent batches that
+evaluate it. All unit coefficients recover standard MLMC. Adjacent controls
+share a batch, so use their joint covariance to fit the coefficients.
+Gorodetsky et al., equation (21), give this weighted estimator. Li and Ware,
+Section 2, develop recursive weighting and sample allocation.
+
+Two-level sources: [Giles (2015), Section 1.2](https://people.maths.ox.ac.uk/~gilesm/files/acta15.pdf#page=3)
+and [Pasupathy et al. (2012), equation (2)](https://web.ics.purdue.edu/~pasupath/PAPERS/2012pastaaschwan.pdf#page=3).
+:::
+
+---
+
+### Which method saves work at the same RMSE? {#control-variate-two-level-work}
+
+Fix the fine target $\mu$ and IID RMSE $\varepsilon$, with optimal sample counts
+
+Let $\rho=\corr(Y_1+Y_2,Y_1)$ and $V_2(\beta_{\mathrm{CV}})=\var\bigl(Y_2+(1-\beta_{\mathrm{CV}})Y_1\bigr)$
+
+| Method | Sampling work constant $\varepsilon^2 C(\varepsilon)$ |
+|:---|:---|
+| Direct fine Monte Carlo | $V\$$ |
+| Optimal CV with known $\mu_1$ | $V(1-\rho^2)\$_2$ |
+| Optimal CV with estimated $\mu_1$ | $\min_{\beta_{\mathrm{CV}}}\Bigl(\sqrt{\beta_{\mathrm{CV}}^2V_1\$_1}+\sqrt{V_2(\beta_{\mathrm{CV}})\$_2}\Bigr)^2$ |
+| Standard two-level Monte Carlo | $\Bigl(\sqrt{V_1\$_1}+\sqrt{V_2\$_2}\Bigr)^2$ |
+
+Estimating $\mu_1=\Ex(Y_1)$ adds [coarse-only work]{.alert} $n_1\$_1$ to the paired work $n_2\$_2$
+
+::: {.key-point}
+A method [saves sampling work]{.alert} if its constant is below $V\$$<br>
+With an estimated mean, coarse-only draws must be cheaper than fine-only draws
+:::
+
+::: {.notes}
+The comparator is the cost of a fine-only draw, $\$$. The paired cost
+$\$_2$ includes both model evaluations with any reuse and is at least $\$$.
+Take a known coarse mean to be available at negligible cost in the second
+row. If obtaining it requires one-time work, add that work to the comparison.
+
+For the estimated-mean row, the coarse estimate is unbiased and independent
+of the paired batch. At fixed $\beta_{\mathrm{CV}}$, the sampling variance is
+$\beta_{\mathrm{CV}}^2V_1/n_1+V_2(\beta_{\mathrm{CV}})/n_2$ and the sampling
+work is $n_1\$_1+n_2\$_2$. The table applies the continuous IID allocation
+rule to these two terms. Setting $\beta_{\mathrm{CV}}=1$ gives the standard
+two-level row since $V_2(1)=V_2$. The minimization over $\beta_{\mathrm{CV}}$
+then gives the best sampling work over both coefficient and counts.
+
+Equivalently, put $r=n_1/n_2$ and first use the fixed-count optimum from
+the preceding slide. Its sampling work constant is
+$V(\$_2+r\$_1)\{1-\rho^2r/(1+r)\}$. For $0<\$_1<\$_2$ and $\rho^2<1$,
+minimize at
+$$
+r_*=\max\left\{0,\sqrt{\frac{\rho^2(\$_2-\$_1)}{(1-\rho^2)\$_1}}-1\right\}
+\qquad
+\beta_{\mathrm{CV},*}=\frac{r_*}{1+r_*}
+\left(1+\frac{\cov(Y_1,Y_2)}{V_1}\right)
+$$
+See [Pasupathy et al. (2012), Section 2.2](https://web.ics.purdue.edu/~pasupath/PAPERS/2012pastaaschwan.pdf#page=3).
+If $r_*=0$, the estimated-mean design uses no coarse-only draws and
+its coefficient is zero. Compare with the actual fine-only cost $\$$
+in either case.
+
+The optimal fixed-count variance is
+$V\{(1-\rho^2)/n_2+\rho^2/(n_1+n_2)\}\ge V/(n_1+n_2)$.
+If both types of draw cost at least $\$$, the same budget buys at least
+$n_1+n_2$ direct fine draws. Correlation can lower variance at a fixed
+number of paired draws. At those per-draw costs, direct sampling is at
+least as efficient. Equal spending on the two batches can still help when the
+control-only batch contains more draws because each draw costs less.
+If $\$_2=\$$, estimating the mean saves work with optimal allocation
+exactly when $\rho^2>\$_1/\$$. Either sign of correlation can help with
+the corresponding coefficient.
+
+For known-mean CV, the test simplifies to $(1-\rho^2)\$_2<\$$. In practice,
+account for integer counts and add setup and any independent pilot work to
+the sampling work $C(\varepsilon)$ before comparing methods. When the
+coefficient is fitted, the residual variance depends on that fit.
+:::
+
+---
+
 ### Single-level and two-level work versus error {#two-level-cost-interpretation}
 
 Fix the grids and fine target; assume the same RMSE decay power $p$
