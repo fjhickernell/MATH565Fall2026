@@ -1868,6 +1868,10 @@ H_{ij}&amp;=\eta_j(\vx_i)-\overline{\eta}_j
 <div class="key-point">
 <p>A control variate turns <span class="alert">known</span> expectations into information about an unknown expectation</p>
 </div>
+<p>If the control mean is unknown, center the control with an <span class="alert">independent, unbiased estimate</span></p>
+<p>The difference has mean zero over both samples</p>
+<p>At the same IID RMSE, this can <span class="alert">save work</span> only if control-only draws are cheaper than draws of <span class="math inline">\(Y\)</span></p>
+<p>See <a href="05-selected-topics.html#two-level-control-variate">Selected Topics: two levels as a control variate</a> for the variance and work comparison</p>
 </section>
 <section id="conditional-monte-carlo" class="slide level2 tree-marker-slide" data-tree-marker="variance-probability">
 <h2>Conditional Monte Carlo</h2>
@@ -2485,7 +2489,7 @@ U_{i\ell}=\frac{\pi_\ell(i)+V_{i\ell}}n,
 
 <h3 id="comparing-random-designs">Comparing random designs</h3>
 <p>Each design has <span class="math inline">\(n=64\)</span> points in <span class="math inline">\([0,1]^2\)</span></p>
-<div id="a347b214" class="cell" data-fig-height="4.2" data-fig-width="11.5" data-execution_count="2">
+<div id="fd0e56eb" class="cell" data-fig-height="4.2" data-fig-width="11.5" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>

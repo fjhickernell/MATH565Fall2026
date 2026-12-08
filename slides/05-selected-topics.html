@@ -1421,6 +1421,108 @@ V=\var(Y_1+Y_2)=V_1+V_2+2\sqrt{V_1V_2}\corr(Y_1,Y_2)
 </section>
 <section class="slide level2">
 
+<h3 id="two-level-control-variate">Two levels as a control variate</h3>
+<p>Let <span class="math inline">\(\hmu_1^{(2)}\)</span> be the coarse average on the <span class="math inline">\(n_2\)</span> paired paths</p>
+<p><span class="math display">\[
+\hmu(\beta_{\mathrm{CV}})
+=\underbrace{\hmu_2+\hmu_1^{(2)}}_{\text{fine average}}
+-\beta_{\mathrm{CV}}\underbrace{\bigl(\hmu_1^{(2)}-\hmu_1\bigr)}_{\text{mean-zero control}}
+\]</span></p>
+<p>Substituting a known <span class="math inline">\(\mu_1\)</span> for <span class="math inline">\(\hmu_1\)</span> gives the usual <a href="04-improving-efficiency.html#control-variates">control-variate estimate</a></p>
+<p>For <span class="alert">fixed IID counts</span>, the variance-minimizing coefficient is</p>
+<p><span class="math display">\[
+\beta_{\mathrm{CV},*}
+=\underbrace{\frac{n_1}{n_1+n_2}}_{\text{estimated mean adjustment}}
+\underbrace{\left(1+\frac{\cov(Y_1,Y_2)}{V_1}\right)}_{\text{known-mean coefficient}}
+\]</span></p>
+<div class="key-point">
+<p>With good coupling and many more coarse-only paths, the best coefficient is close to one<br> Setting <span class="math inline">\(\beta_{\mathrm{CV}}=1\)</span> gives standard two-level Monte Carlo and <span class="alert">avoids fitting</span></p>
+</div>
+<div class="refs">
+<p>Weighted multilevel extensions in <a href="https://www.alexgorodetsky.com/static/papers/gorodetsky_et_all_acv_2020.pdf#page=8">Gorodetsky et al.&nbsp;(2020)</a> and <a href="https://arxiv.org/html/2405.03453v1#S2">Li and Ware (2024)</a></p>
+</div>
+<aside class="notes">
+<p>The <span class="math inline">\(n_1\)</span> coarse-only paths are independent of the <span class="math inline">\(n_2\)</span> paired paths. Both coarse averages estimate <span class="math inline">\(\mu_1\)</span>, so the control has mean zero. Any fixed coefficient preserves unbiasedness for the mean at the fine resolution. Within the paired batch, <span class="math inline">\(Y_1\)</span> and <span class="math inline">\(Y_2\)</span> are evaluated on the same path. Setting <span class="math inline">\(\beta_{\mathrm{CV}}=1\)</span> cancels the paired coarse average, leaving <span class="math inline">\(\hmu_1+\hmu_2\)</span>.</p>
+<p>For finite second moments and <span class="math inline">\(V_1&gt;0\)</span>, the variance is <span class="math inline">\(\beta_{\mathrm{CV}}^2V_1/n_1+
+\var(Y_2+(1-\beta_{\mathrm{CV}})Y_1)/n_2\)</span>. Minimizing it gives the displayed coefficient. The adjustment shrinks the known-mean coefficient toward zero because <span class="math inline">\(\hmu_1\)</span> contributes sampling variance. The bound <span class="math inline">\(|\cov(Y_1,Y_2)|/V_1\le\sqrt{V_2/V_1}\)</span> shows why a small correction variance puts the known-mean coefficient close to one. When coarse-only paths greatly outnumber paired paths, the adjustment factor is also close to one. The variance gain from fitting is quadratic in the distance of the optimum from one, so the gain can be small and estimation error can erase it. Fit on an independent pilot to preserve unbiasedness when a fitted coefficient is worthwhile. For a fixed total work comparison, tune the sample counts together with the coefficient and include pilot work. For RQMC, use covariances of the randomized estimates across replications.</p>
+<p>For more levels, form one mean-zero control per coarser approximation by taking the difference of its averages on the two adjacent batches that evaluate it. All unit coefficients recover standard MLMC. Adjacent controls share a batch, so use their joint covariance to fit the coefficients. Gorodetsky et al., equation (21), give this weighted estimator. Li and Ware, Section 2, develop recursive weighting and sample allocation.</p>
+<p>Two-level sources: <a href="https://people.maths.ox.ac.uk/~gilesm/files/acta15.pdf#page=3">Giles (2015), Section 1.2</a> and <a href="https://web.ics.purdue.edu/~pasupath/PAPERS/2012pastaaschwan.pdf#page=3">Pasupathy et al.&nbsp;(2012), equation (2)</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+<h3 id="control-variate-two-level-work">Which method saves work at the same RMSE?</h3>
+<p>Fix the fine target <span class="math inline">\(\mu\)</span> and IID RMSE <span class="math inline">\(\varepsilon\)</span>, with optimal sample counts</p>
+<p>Let <span class="math inline">\(\rho=\corr(Y_1+Y_2,Y_1)\)</span> and <span class="math inline">\(V_2(\beta_{\mathrm{CV}})=\var\bigl(Y_2+(1-\beta_{\mathrm{CV}})Y_1\bigr)\)</span></p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Sampling work constant <span class="math inline">\(\varepsilon^2 C(\varepsilon)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Direct fine Monte Carlo</td>
+<td style="text-align: left;"><span class="math inline">\(V\$\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Optimal CV with known <span class="math inline">\(\mu_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(V(1-\rho^2)\$_2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Optimal CV with estimated <span class="math inline">\(\mu_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\min_{\beta_{\mathrm{CV}}}\Bigl(\sqrt{\beta_{\mathrm{CV}}^2V_1\$_1}+\sqrt{V_2(\beta_{\mathrm{CV}})\$_2}\Bigr)^2\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Standard two-level Monte Carlo</td>
+<td style="text-align: left;"><span class="math inline">\(\Bigl(\sqrt{V_1\$_1}+\sqrt{V_2\$_2}\Bigr)^2\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Estimating <span class="math inline">\(\mu_1=\Ex(Y_1)\)</span> adds <span class="alert">coarse-only work</span> <span class="math inline">\(n_1\$_1\)</span> to the paired work <span class="math inline">\(n_2\$_2\)</span></p>
+<div class="key-point">
+<p>A method <span class="alert">saves sampling work</span> if its constant is below <span class="math inline">\(V\$\)</span><br> With an estimated mean, coarse-only draws must be cheaper than fine-only draws</p>
+</div>
+<aside class="notes">
+<p>The comparator is the cost of a fine-only draw, <span class="math inline">\(\$\)</span>. The paired cost <span class="math inline">\(\$_2\)</span> includes both model evaluations with any reuse and is at least <span class="math inline">\(\$\)</span>. Take a known coarse mean to be available at negligible cost in the second row. If obtaining it requires one-time work, add that work to the comparison.</p>
+<p>For the estimated-mean row, the coarse estimate is unbiased and independent of the paired batch. At fixed <span class="math inline">\(\beta_{\mathrm{CV}}\)</span>, the sampling variance is <span class="math inline">\(\beta_{\mathrm{CV}}^2V_1/n_1+V_2(\beta_{\mathrm{CV}})/n_2\)</span> and the sampling work is <span class="math inline">\(n_1\$_1+n_2\$_2\)</span>. The table applies the continuous IID allocation rule to these two terms. Setting <span class="math inline">\(\beta_{\mathrm{CV}}=1\)</span> gives the standard two-level row since <span class="math inline">\(V_2(1)=V_2\)</span>. The minimization over <span class="math inline">\(\beta_{\mathrm{CV}}\)</span> then gives the best sampling work over both coefficient and counts.</p>
+<p>Equivalently, put <span class="math inline">\(r=n_1/n_2\)</span> and first use the fixed-count optimum from the preceding slide. Its sampling work constant is <span class="math inline">\(V(\$_2+r\$_1)\{1-\rho^2r/(1+r)\}\)</span>. For <span class="math inline">\(0&lt;\$_1&lt;\$_2\)</span> and <span class="math inline">\(\rho^2&lt;1\)</span>, minimize at <span class="math display">\[
+r_*=\max\left\{0,\sqrt{\frac{\rho^2(\$_2-\$_1)}{(1-\rho^2)\$_1}}-1\right\}
+\qquad
+\beta_{\mathrm{CV},*}=\frac{r_*}{1+r_*}
+\left(1+\frac{\cov(Y_1,Y_2)}{V_1}\right)
+\]</span> See <a href="https://web.ics.purdue.edu/~pasupath/PAPERS/2012pastaaschwan.pdf#page=3">Pasupathy et al.&nbsp;(2012), Section 2.2</a>. If <span class="math inline">\(r_*=0\)</span>, the estimated-mean design uses no coarse-only draws and its coefficient is zero. Compare with the actual fine-only cost <span class="math inline">\(\$\)</span> in either case.</p>
+<p>The optimal fixed-count variance is <span class="math inline">\(V\{(1-\rho^2)/n_2+\rho^2/(n_1+n_2)\}\ge V/(n_1+n_2)\)</span>. If both types of draw cost at least <span class="math inline">\(\$\)</span>, the same budget buys at least <span class="math inline">\(n_1+n_2\)</span> direct fine draws. Correlation can lower variance at a fixed number of paired draws. At those per-draw costs, direct sampling is at least as efficient. Equal spending on the two batches can still help when the control-only batch contains more draws because each draw costs less. If <span class="math inline">\(\$_2=\$\)</span>, estimating the mean saves work with optimal allocation exactly when <span class="math inline">\(\rho^2&gt;\$_1/\$\)</span>. Either sign of correlation can help with the corresponding coefficient.</p>
+<p>For known-mean CV, the test simplifies to <span class="math inline">\((1-\rho^2)\$_2&lt;\$\)</span>. In practice, account for integer counts and add setup and any independent pilot work to the sampling work <span class="math inline">\(C(\varepsilon)\)</span> before comparing methods. When the coefficient is fitted, the residual variance depends on that fit.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
 <h3 id="two-level-cost-interpretation">Single-level and two-level work versus error</h3>
 <p>Fix the grids and fine target; assume the same RMSE decay power <span class="math inline">\(p\)</span></p>
 <p><span class="math display">\[
@@ -2907,7 +3009,7 @@ q(s)=\operatorname{Loss}(\theta)+g s+\tfrac12 h s^2
 <h3 id="gradient-and-stochastic-gradient-paths">Gradient and stochastic-gradient paths</h3>
 <p><span id="quadratic-component-losses"></span></p>
 <p>Toy objective: <span class="alert"><span class="math inline">\(m=2\)</span> parameters</span>, average of <span class="alert"><span class="math inline">\(N=1{,}000\)</span> loss terms</span><br> <span class="alert">Equal component-gradient work</span>: 45 GD moves versus 4,500 mini-batch moves<br> 45,000 contributions each: 1,000 per GD move; 10 per SGD move (<span class="math inline">\(b=10\)</span>)<br> Common rate <span class="math inline">\(\eta=0.5\)</span>; picture shows <span class="alert">first 60 mini-batch moves</span> (600 contributions)</p>
-<div id="985ce9f3" class="cell" data-fig-height="5.8" data-fig-width="9.5" data-execution_count="5">
+<div id="461d9f64" class="cell" data-fig-height="5.8" data-fig-width="9.5" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
