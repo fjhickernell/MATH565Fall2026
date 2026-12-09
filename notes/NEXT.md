@@ -1,10 +1,17 @@
 # Next task
 
-## Immediate next work — final preparation and project grading
+## Immediate next work — final preparation and project follow-up
 
 Send the in-class final to the Center for Disability Resources by December 8.
-Enter project grades and check for outstanding follow-up from the
+Check for any outstanding follow-up from the
 [November 23–24 presentations](https://iit.instructure.com/courses/25777/discussion_topics/110202).
+
+## Project Presentation grades — posted December 7
+
+Canvas confirmed all Project Presentation grades were posted. Fred's
+[Project grades are posted announcement](https://iit.instructure.com/courses/25777/discussion_topics/111956)
+was published to **All Sections** on **December 7, 2026, at 8:14 PM CST**.
+The saved announcement text and audience were verified.
 
 ## Class schedule announcement — published November 17
 
