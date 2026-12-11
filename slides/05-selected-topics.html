@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Fred J. Hickernell">
-  <meta name="dcterms.date" content="2026-12-09">
+  <meta name="dcterms.date" content="2026-12-11">
   <title>MATH 565 — Fall 2026</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -643,7 +643,7 @@ Fred J. Hickernell
 </div>
 </div>
 
-  <p class="date">December 9, 2026</p>
+  <p class="date">December 11, 2026</p>
 </section>
 <section id="course-map" class="title-slide slide level1 deck-course-map center" data-tree-marker="deck-05-overview">
 <h1>Course Map</h1>
@@ -895,96 +895,31 @@ s=\frac{\operatorname{time}_{\mathrm{baseline}}(n)}{\operatorname{time}_{\mathrm
 <li><a href="#/multilevel-random-cost-exponent">Cost versus accuracy: IID</a></li>
 </ul>
 </section>
-<section class="slide level2">
-
-<h3 id="mlmc-glossary">MLMC glossary: contributions</h3>
-<p><span id="mlmc-error-work-glossary"></span> <span id="two-level-notation"></span></p>
-<p>The same notation works for <span class="math inline">\(L=2\)</span> or many levels</p>
-<div class="mlmc-glossary">
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Symbol</th>
-<th style="text-align: left;">Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\ell\)</span>, <span class="math inline">\(L\)</span></td>
-<td style="text-align: left;">Level index and finest included level</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(d_\ell\)</span>, <span class="math inline">\(f_{d_\ell}\)</span></td>
-<td style="text-align: left;">Resolution and approximate output function</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(Y_\ell\)</span></td>
-<td style="text-align: left;">Cheap output at level 1; fine output minus coarse output at later levels</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\mu_\ell\)</span>, <span class="math inline">\(\hmu_\ell\)</span></td>
-<td style="text-align: left;">Contribution mean <span class="math inline">\(\Ex(Y_\ell)\)</span> and its estimate</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(\mu_{d_L}\)</span></td>
-<td style="text-align: left;">Mean of the finest approximation: <span class="math inline">\(\sum_\ell\mu_\ell\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(V_\ell\)</span></td>
-<td style="text-align: left;">IID contribution variance <span class="math inline">\(\var(Y_\ell)\)</span></td>
-</tr>
-</tbody>
-</table>
+<section id="two-level-monte-carlo" class="slide level2 tree-marker-slide" data-tree-marker="estimation">
+<h2>Two-level Monte Carlo</h2>
+<div class="tree-component tree-component--mc course-tree-marker" data-tree-id="mc" style="--tree-width: 16%; --tree-font-scale: 3.9; --tree-aspect-ratio: 4 / 3;">
+  <img class="tree-component__image" src="../classlib/classlib/quarto/components/trees/artwork/tree.png" alt="Monte Carlo foundations, methods, and applications">
+  <div class="tree-component__label" data-label-id="estimation" style="--tree-left: 43%; --tree-top: 61%; --tree-align: center;">Estimation</div>
 </div>
-</section>
-<section class="slide level2">
 
-<h3 id="mlmc-work-glossary">MLMC glossary: samples and work</h3>
-<div class="mlmc-glossary">
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Symbol</th>
-<th style="text-align: left;">Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(n_\ell\)</span>, <span class="math inline">\(n=\sum_\ell n_\ell\)</span></td>
-<td style="text-align: left;">Level sample count and total sample count</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;"><span class="math inline">\(\$_\ell\)</span></td>
-<td style="text-align: left;">Work for one complete contribution at level <span class="math inline">\(\ell\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(w_\ell\)</span></td>
-<td style="text-align: left;">Sample allocation weight: <span class="math inline">\(n_\ell/n=w_\ell/\sum_k w_k\)</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Total work, for two or many levels</p>
+<p><span id="two-level-control-variate"></span></p>
+<p>What if a good control variate has an <span class="alert">unknown mean</span>?</p>
+<p>Target the fine mean <span class="math inline">\(\mu=\Ex\bigl[f_{d_2}(\vX_{1:d_2})\bigr]\)</span><br> Use the cheap coarse output <span class="math inline">\(Y_1=f_{d_1}(\vX_{1:d_1})\)</span> as the control, with <span class="math inline">\(d_1\ll d_2\)</span></p>
+<ul>
+<li><span class="math inline">\(n_1\)</span> <span class="alert">independent coarse-only paths</span> give <span class="math inline">\(\hmu_1\)</span>, an estimate of <span class="math inline">\(\mu_1=\Ex(Y_1)\)</span></li>
+<li><span class="math inline">\(n_2\)</span> <span class="alert">paired paths</span> give the fine average <span class="math inline">\(\hmu_{\mathrm{fine}}\)</span> and coarse average <span class="math inline">\(\hmu_1^{(2)}\)</span></li>
+</ul>
+<p>In the <a href="04-improving-efficiency.html#control-variates">control-variate estimate from Improving Efficiency</a>, replace <span class="math inline">\(\mu_1\)</span> with <span class="math inline">\(\hmu_1\)</span></p>
 <p><span class="math display">\[
-C=n_1\$_1+n_2\$_2+\cdots+n_L\$_L
-=\sum_{\ell=1}^L n_\ell\$_\ell
+\hmu(\beta_{\mathrm{CV}})
+=\hmu_{\mathrm{fine}}-\beta_{\mathrm{CV}}\underbrace{\bigl(\hmu_1^{(2)}-\hmu_1\bigr)}_{\text{mean-zero control}}
 \]</span></p>
-<p><span class="math inline">\(C(\varepsilon)\)</span> is the work needed at error tolerance <span class="math inline">\(\varepsilon\)</span></p>
 <div class="key-point">
-<p><span class="alert">Sample counts</span> and <span class="alert">work shares</span> differ</p>
+<p>Both coarse averages estimate the <span class="alert">same mean</span>, so their difference has expectation zero</p>
 </div>
 <aside class="notes">
-<p>Introduce the method-specific amplitude A_l and decay power p only when needed in the two-level error models. For IID, A_l^2=V_l. Random methods use RMSE; deterministic QMC uses a justified absolute-error bound.</p>
-<p>The fixed work budget C determines n; n and C are not independently imposed budgets. Work shares are proportional to cost_l w_l, whereas sample shares are proportional to w_l. Complete contribution work includes inputs, transforms, and coarse/fine evaluations with any legitimate reuse. Setup, pilots, and allowed sample-size rounding must also be charged.</p>
-<p>For RQMC, n_l=R N_l counts all evaluations over a fixed number R of independent randomizations with N_l points in each run. Estimate variance of the complete reported mean across independent randomizations, rather than using individual output variance as an RQMC error estimate. These additional symbols belong in the notebook and detailed notes, not the opening catalog.</p>
+<p>The control-variate idea is to center a coarse output by its mean. Here the mean is unknown, so we use an independent unbiased estimate. The paired coarse average has the same expectation as the coarse-only average because the two batches use the same coarse marginal law. With a fixed coefficient, the estimator is unbiased for the mean at the chosen fine resolution. For the standard two-level estimator, the two batches are independent so their sampling variances add. Within each pair, couple the coarse and fine outputs on a shared path or compatible inputs to reduce correction variance.</p>
+<p>See <a href="https://people.maths.ox.ac.uk/~gilesm/files/acta15.pdf#page=3">Giles (2015), Section 1.2</a> and <a href="https://web.ics.purdue.edu/~pasupath/PAPERS/2012pastaaschwan.pdf#page=3">Pasupathy et al.&nbsp;(2012)</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -997,33 +932,25 @@ C=n_1\$_1+n_2\$_2+\cdots+n_L\$_L
           display:block!important;
       }</style></aside>
 </section>
-<section id="two-level-monte-carlo" class="slide level2 tree-marker-slide" data-tree-marker="estimation">
-<h2>Two-level Monte Carlo</h2>
-<div class="tree-component tree-component--mc course-tree-marker" data-tree-id="mc" style="--tree-width: 16%; --tree-font-scale: 3.9; --tree-aspect-ratio: 4 / 3;">
-  <img class="tree-component__image" src="../classlib/classlib/quarto/components/trees/artwork/tree.png" alt="Monte Carlo foundations, methods, and applications">
-  <div class="tree-component__label" data-label-id="estimation" style="--tree-left: 43%; --tree-top: 61%; --tree-align: center;">Estimation</div>
-</div>
+<section class="slide level2">
 
+<h3 id="two-level-estimator">From a control variate to two levels</h3>
 <p><span id="splitting-an-expectation"></span></p>
-<p>We want to compute <span class="math inline">\(\Ex\bigl[f_{d}(\vX_{1:d})\bigr]\)</span> for large <span class="math inline">\(d\)</span></p>
-<p>But large <span class="math inline">\(d\)</span> costs more, e.g., <span class="math inline">\(\$\bigl(f_d(\vX_{1:d})\bigr)\propto d\)</span></p>
-<ul>
-<li><span class="alert">Computational finance</span>: <span class="math inline">\(d=\)</span> time steps <span class="math inline">\(\times\)</span> number of assets</li>
-<li><span class="alert">ODE/PDE models with random fields</span>: <span class="math inline">\(d=\)</span> grid points representing the field</li>
-</ul>
-<p>Choose <span class="math inline">\(d_1\ll d_2=d\)</span>; couple the outputs to <span class="alert">reduce the variance of their difference</span></p>
-<p><span class="math display">\[\begin{align*}
-Y_1&amp;=f_{d_1}(\vX_{1:d_1})&amp; &amp;\alerttext{cheap}\text{ approximation}\\
-Y_2&amp;=f_{d_2}(\vX_{1:d_2})-f_{d_1}(\vX_{1:d_1})&amp; &amp;\alerttext{expensive}\text{ correction}
-\end{align*}\]</span></p>
+<p>Set <span class="math inline">\(\beta_{\mathrm{CV}}=1\)</span> and subtract the coarse output on each <span class="alert">shared path</span></p>
 <p><span class="math display">\[
-\mu=\Ex\{f_{d}(\vX_{1:d})\}=\Ex(Y_1)+\Ex(Y_2)
+Y_2=f_{d_2}(\vX_{1:d_2})-f_{d_1}(\vX_{1:d_1})
+\qquad \mu=\Ex(Y_1)+\Ex(Y_2)
 \]</span></p>
+<p><span class="math display">\[\begin{align*}
+\hmu(1)
+&amp;=\hmu_{\mathrm{fine}}-\bigl(\hmu_1^{(2)}-\hmu_1\bigr)\\
+&amp;=\hmu_1+\underbrace{\bigl(\hmu_{\mathrm{fine}}-\hmu_1^{(2)}\bigr)}_{\hmu_2}
+\end{align*}\]</span></p>
 <div class="key-point">
-<p>Estimate the <span class="alert">cheap part often</span> and the <span class="alert">expensive correction less often</span>, if its error is easier to control</p>
+<p>Use <span class="alert">many cheap coarse draws</span> and fewer pairs when the correction has <span class="alert">low variance</span></p>
 </div>
 <aside class="notes">
-<p>Here mu is the full two-level mean at the fixed fine resolution d=d2, equal to mu1+mu2. The hierarchy section separately distinguishes a finite fine mean from a limiting target when introducing approximation bias. The displayed linear cost is an illustrative model for evaluation, not a universal dimension law. Cost includes input generation, transforms, and evaluation; dense factorizations or other solvers can cost more than O(d). In finance, d can count the scalar random inputs for a time-by-asset path discretization. In a random-field ODE/PDE model, d can count field values on a grid; the field-generation and solver costs need not be linear in d. A complete coupled correction costs roughly the fine evaluation plus any coarse work that cannot be reused. Its cost is typically of order d2 in this illustrative setting, whereas the cheap level costs order d1. Within Y2, coarse and fine approximations share a path or compatible inputs. The two outputs being subtracted are coupled; the goal is small variance of their difference, not small variance of either output separately. If F and G denote the fine and coarse outputs within one correction, then Var(F-G)=Var(F)+Var(G)-2 Cov(F,G). A strong positive covariance can therefore reduce correction variance, even when both output variances are substantial. Coupling is a joint construction preserving the required marginal law of each output. Shared randomness alone does not guarantee a good coupling. The expectation identity remains valid because those marginal means are unchanged. The expectation here is scalar; high dimensionality describes the random input vector used to generate the output. For time discretizations, preserve Brownian values at shared times; a Brownian bridge can refine the coarse path. Between the two level estimators, use independent samples or independent RQMC randomizations. A small mean correction does not imply a small variance or a small QMC error constant. Coupling should make the correction easier to integrate; that property, together with the cost ratio, must justify two levels.</p>
+<p>Here mu is the full two-level mean at the fixed fine resolution d=d2, equal to mu1+mu2. The hierarchy section separately distinguishes a finite fine mean from a limiting target when introducing approximation bias. Choosing a unit coefficient makes the correction the actual pathwise difference between resolutions. Nearby outputs that agree on the same path produce a small correction variance. This unit-coefficient construction extends directly to differences between successive resolutions. An illustrative cost model is linear in d.&nbsp;Cost includes input generation, transforms, and evaluation; dense factorizations or other solvers can cost more. In finance, d can count the scalar random inputs for a time-by-asset path discretization. In a random-field ODE/PDE model, d can count field values on a grid; the field-generation and solver costs need not be linear in d. A complete coupled correction costs roughly the fine evaluation plus any coarse work that cannot be reused. Its cost is typically of order d2 in this illustrative setting, whereas the cheap level costs order d1. Within Y2, coarse and fine approximations share a path or compatible inputs. The two outputs being subtracted are coupled; the goal is small variance of their difference, not small variance of either output separately. If F and G denote the fine and coarse outputs within one correction, then Var(F-G)=Var(F)+Var(G)-2 Cov(F,G). A strong positive covariance can therefore reduce correction variance, even when both output variances are substantial. Coupling is a joint construction preserving the required marginal law of each output. Shared randomness alone does not guarantee a good coupling. The expectation identity remains valid because those marginal means are unchanged. The expectation here is scalar; high dimensionality describes the random input vector used to generate the output. For time discretizations, preserve Brownian values at shared times; a Brownian bridge can refine the coarse path. Between the two level estimators, use independent samples or independent RQMC randomizations. A small mean correction does not imply a small variance or a small QMC error constant. Coupling should make the correction easier to integrate; that property, together with the cost ratio, must justify two levels.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1421,49 +1348,9 @@ V=\var(Y_1+Y_2)=V_1+V_2+2\sqrt{V_1V_2}\corr(Y_1,Y_2)
 </section>
 <section class="slide level2">
 
-<h3 id="two-level-control-variate">Two levels as a control variate</h3>
-<p>Let <span class="math inline">\(\hmu_1^{(2)}\)</span> be the coarse average on the <span class="math inline">\(n_2\)</span> paired paths</p>
-<p><span class="math display">\[
-\hmu(\beta_{\mathrm{CV}})
-=\underbrace{\hmu_2+\hmu_1^{(2)}}_{\text{fine average}}
--\beta_{\mathrm{CV}}\underbrace{\bigl(\hmu_1^{(2)}-\hmu_1\bigr)}_{\text{mean-zero control}}
-\]</span></p>
-<p>Substituting a known <span class="math inline">\(\mu_1\)</span> for <span class="math inline">\(\hmu_1\)</span> gives the usual <a href="04-improving-efficiency.html#control-variates">control-variate estimate</a></p>
-<p>For <span class="alert">fixed IID counts</span>, the variance-minimizing coefficient is</p>
-<p><span class="math display">\[
-\beta_{\mathrm{CV},*}
-=\underbrace{\frac{n_1}{n_1+n_2}}_{\text{estimated mean adjustment}}
-\underbrace{\left(1+\frac{\cov(Y_1,Y_2)}{V_1}\right)}_{\text{known-mean coefficient}}
-\]</span></p>
-<div class="key-point">
-<p>With good coupling and many more coarse-only paths, the best coefficient is close to one<br> Setting <span class="math inline">\(\beta_{\mathrm{CV}}=1\)</span> gives standard two-level Monte Carlo and <span class="alert">avoids fitting</span></p>
-</div>
-<div class="refs">
-<p>Weighted multilevel extensions in <a href="https://www.alexgorodetsky.com/static/papers/gorodetsky_et_all_acv_2020.pdf#page=8">Gorodetsky et al.&nbsp;(2020)</a> and <a href="https://arxiv.org/html/2405.03453v1#S2">Li and Ware (2024)</a></p>
-</div>
-<aside class="notes">
-<p>The <span class="math inline">\(n_1\)</span> coarse-only paths are independent of the <span class="math inline">\(n_2\)</span> paired paths. Both coarse averages estimate <span class="math inline">\(\mu_1\)</span>, so the control has mean zero. Any fixed coefficient preserves unbiasedness for the mean at the fine resolution. Within the paired batch, <span class="math inline">\(Y_1\)</span> and <span class="math inline">\(Y_2\)</span> are evaluated on the same path. Setting <span class="math inline">\(\beta_{\mathrm{CV}}=1\)</span> cancels the paired coarse average, leaving <span class="math inline">\(\hmu_1+\hmu_2\)</span>.</p>
-<p>For finite second moments and <span class="math inline">\(V_1&gt;0\)</span>, the variance is <span class="math inline">\(\beta_{\mathrm{CV}}^2V_1/n_1+
-\var(Y_2+(1-\beta_{\mathrm{CV}})Y_1)/n_2\)</span>. Minimizing it gives the displayed coefficient. The adjustment shrinks the known-mean coefficient toward zero because <span class="math inline">\(\hmu_1\)</span> contributes sampling variance. The bound <span class="math inline">\(|\cov(Y_1,Y_2)|/V_1\le\sqrt{V_2/V_1}\)</span> shows why a small correction variance puts the known-mean coefficient close to one. When coarse-only paths greatly outnumber paired paths, the adjustment factor is also close to one. The variance gain from fitting is quadratic in the distance of the optimum from one, so the gain can be small and estimation error can erase it. Fit on an independent pilot to preserve unbiasedness when a fitted coefficient is worthwhile. For a fixed total work comparison, tune the sample counts together with the coefficient and include pilot work. For RQMC, use covariances of the randomized estimates across replications.</p>
-<p>For more levels, form one mean-zero control per coarser approximation by taking the difference of its averages on the two adjacent batches that evaluate it. All unit coefficients recover standard MLMC. Adjacent controls share a batch, so use their joint covariance to fit the coefficients. Gorodetsky et al., equation (21), give this weighted estimator. Li and Ware, Section 2, develop recursive weighting and sample allocation.</p>
-<p>Two-level sources: <a href="https://people.maths.ox.ac.uk/~gilesm/files/acta15.pdf#page=3">Giles (2015), Section 1.2</a> and <a href="https://web.ics.purdue.edu/~pasupath/PAPERS/2012pastaaschwan.pdf#page=3">Pasupathy et al.&nbsp;(2012), equation (2)</a>.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section class="slide level2">
-
 <h3 id="control-variate-two-level-work">Which method saves work at the same RMSE?</h3>
 <p>Fix the fine target <span class="math inline">\(\mu\)</span> and IID RMSE <span class="math inline">\(\varepsilon\)</span>, with optimal sample counts</p>
-<p>Let <span class="math inline">\(\rho=\corr(Y_1+Y_2,Y_1)\)</span> and <span class="math inline">\(V_2(\beta_{\mathrm{CV}})=\var\bigl(Y_2+(1-\beta_{\mathrm{CV}})Y_1\bigr)\)</span></p>
+<p>Let <span class="math inline">\(\rho=\corr(Y_1+Y_2,Y_1)\)</span> be the fine–coarse correlation on the paired paths</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -1485,11 +1372,7 @@ V=\var(Y_1+Y_2)=V_1+V_2+2\sqrt{V_1V_2}\corr(Y_1,Y_2)
 <td style="text-align: left;"><span class="math inline">\(V(1-\rho^2)\$_2\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Optimal CV with estimated <span class="math inline">\(\mu_1\)</span></td>
-<td style="text-align: left;"><span class="math inline">\(\min_{\beta_{\mathrm{CV}}}\Bigl(\sqrt{\beta_{\mathrm{CV}}^2V_1\$_1}+\sqrt{V_2(\beta_{\mathrm{CV}})\$_2}\Bigr)^2\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Standard two-level Monte Carlo</td>
+<td style="text-align: left;">Two-level Monte Carlo with estimated <span class="math inline">\(\mu_1\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\Bigl(\sqrt{V_1\$_1}+\sqrt{V_2\$_2}\Bigr)^2\)</span></td>
 </tr>
 </tbody>
@@ -1500,15 +1383,8 @@ V=\var(Y_1+Y_2)=V_1+V_2+2\sqrt{V_1V_2}\corr(Y_1,Y_2)
 </div>
 <aside class="notes">
 <p>The comparator is the cost of a fine-only draw, <span class="math inline">\(\$\)</span>. The paired cost <span class="math inline">\(\$_2\)</span> includes both model evaluations with any reuse and is at least <span class="math inline">\(\$\)</span>. Take a known coarse mean to be available at negligible cost in the second row. If obtaining it requires one-time work, add that work to the comparison.</p>
-<p>For the estimated-mean row, the coarse estimate is unbiased and independent of the paired batch. At fixed <span class="math inline">\(\beta_{\mathrm{CV}}\)</span>, the sampling variance is <span class="math inline">\(\beta_{\mathrm{CV}}^2V_1/n_1+V_2(\beta_{\mathrm{CV}})/n_2\)</span> and the sampling work is <span class="math inline">\(n_1\$_1+n_2\$_2\)</span>. The table applies the continuous IID allocation rule to these two terms. Setting <span class="math inline">\(\beta_{\mathrm{CV}}=1\)</span> gives the standard two-level row since <span class="math inline">\(V_2(1)=V_2\)</span>. The minimization over <span class="math inline">\(\beta_{\mathrm{CV}}\)</span> then gives the best sampling work over both coefficient and counts.</p>
-<p>Equivalently, put <span class="math inline">\(r=n_1/n_2\)</span> and first use the fixed-count optimum from the preceding slide. Its sampling work constant is <span class="math inline">\(V(\$_2+r\$_1)\{1-\rho^2r/(1+r)\}\)</span>. For <span class="math inline">\(0&lt;\$_1&lt;\$_2\)</span> and <span class="math inline">\(\rho^2&lt;1\)</span>, minimize at <span class="math display">\[
-r_*=\max\left\{0,\sqrt{\frac{\rho^2(\$_2-\$_1)}{(1-\rho^2)\$_1}}-1\right\}
-\qquad
-\beta_{\mathrm{CV},*}=\frac{r_*}{1+r_*}
-\left(1+\frac{\cov(Y_1,Y_2)}{V_1}\right)
-\]</span> See <a href="https://web.ics.purdue.edu/~pasupath/PAPERS/2012pastaaschwan.pdf#page=3">Pasupathy et al.&nbsp;(2012), Section 2.2</a>. If <span class="math inline">\(r_*=0\)</span>, the estimated-mean design uses no coarse-only draws and its coefficient is zero. Compare with the actual fine-only cost <span class="math inline">\(\$\)</span> in either case.</p>
-<p>The optimal fixed-count variance is <span class="math inline">\(V\{(1-\rho^2)/n_2+\rho^2/(n_1+n_2)\}\ge V/(n_1+n_2)\)</span>. If both types of draw cost at least <span class="math inline">\(\$\)</span>, the same budget buys at least <span class="math inline">\(n_1+n_2\)</span> direct fine draws. Correlation can lower variance at a fixed number of paired draws. At those per-draw costs, direct sampling is at least as efficient. Equal spending on the two batches can still help when the control-only batch contains more draws because each draw costs less. If <span class="math inline">\(\$_2=\$\)</span>, estimating the mean saves work with optimal allocation exactly when <span class="math inline">\(\rho^2&gt;\$_1/\$\)</span>. Either sign of correlation can help with the corresponding coefficient.</p>
-<p>For known-mean CV, the test simplifies to <span class="math inline">\((1-\rho^2)\$_2&lt;\$\)</span>. In practice, account for integer counts and add setup and any independent pilot work to the sampling work <span class="math inline">\(C(\varepsilon)\)</span> before comparing methods. When the coefficient is fitted, the residual variance depends on that fit.</p>
+<p>The last row uses the standard two-level estimator with coefficient one. Its sampling variance is <span class="math inline">\(V_1/n_1+V_2/n_2\)</span> and the work is <span class="math inline">\(n_1\$_1+n_2\$_2\)</span>. The table applies the continuous IID allocation to those two terms, so both the uncertainty and work of estimating the coarse mean enter the comparison. If both types of draw cost at least <span class="math inline">\(\$\)</span>, its work constant is at least <span class="math inline">\(\$(\sqrt{V_1}+\sqrt{V_2})^2\ge V\$\)</span> by the triangle inequality for standard deviations.</p>
+<p>For known-mean CV, the test simplifies to <span class="math inline">\((1-\rho^2)\$_2&lt;\$\)</span>. In practice, account for integer counts and add setup and any independent pilot work to the sampling work <span class="math inline">\(C(\varepsilon)\)</span> before comparing methods.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1641,7 +1517,7 @@ C_{\mathrm{two}}(\varepsilon)=64\varepsilon^{-2}
   <div class="tree-component__label" data-label-id="estimation" style="--tree-left: 43%; --tree-top: 61%; --tree-align: center;">Estimation</div>
 </div>
 
-<p>Repeat the <span class="alert">two-level idea</span> on grids <span class="math inline">\(d_1&lt;d_2&lt;\cdots&lt;d_L\)</span></p>
+<p>Use each coarse approximation as the <span class="alert">control for the next finer one</span><br> Repeat the two-level construction on grids <span class="math inline">\(d_1&lt;d_2&lt;\cdots&lt;d_L\)</span></p>
 <p><span class="math display">\[\begin{align*}
 Y_1&amp;=f_{d_1}(\vX_{1:d_1})\\
 Y_\ell&amp;=f_{d_\ell}(\vX_{1:d_\ell})
@@ -1655,8 +1531,11 @@ Y_\ell&amp;=f_{d_\ell}(\vX_{1:d_\ell})
 <div class="key-point">
 <p>One cheap approximation plus differences of <span class="alert">coupled fine/coarse pairs</span></p>
 </div>
+<div class="refs">
+<p>Weighted extensions in <a href="https://www.alexgorodetsky.com/static/papers/gorodetsky_et_all_acv_2020.pdf#page=8">Gorodetsky et al.&nbsp;(2020)</a> and <a href="https://arxiv.org/html/2405.03453v1#S2">Li and Ware (2024)</a></p>
+</div>
 <aside class="notes">
-<p>The two-level construction extends without a new integration principle. Use compatible inputs within each difference and separate independent sample sets or randomizations for the different level means. Couple the two neighboring approximation outputs within each correction. For IID sampling, a useful coupling makes their difference have small variance, without requiring either output itself to have small variance. For QMC/RQMC, correction variance alone is insufficient: the relevant smoothness and integration-error amplitudes must also be favorable. Detailed estimator and error-model reference:</p>
+<p>At the finest level, use the next-coarser approximation as the control. Estimate that control mean by applying the same construction one level down. With unit weights throughout, this recursion gives the displayed sum of neighboring differences. The cited papers develop extensions with fitted weights. Use compatible inputs within each difference and separate independent sample sets or randomizations for the different level means. Couple the two neighboring approximation outputs within each correction. For IID sampling, a useful coupling makes their difference have small variance, without requiring either output itself to have small variance. For QMC/RQMC, correction variance alone is insufficient: the relevant smoothness and integration-error amplitudes must also be favorable. Detailed estimator and error-model reference:</p>
 <p>A hierarchy of coupled approximations</p>
 <p>Suppose</p>
 <p><span class="math display">\[
@@ -2165,6 +2044,108 @@ C(\varepsilon)\propto\varepsilon^{-1/p}
 </ul>
 <p>Pilot estimates guide allocation; <span class="alert">accuracy claims need justified error and bias assessments</span></p>
 <p>For deterministic QMC, the relevant error amplitude may be difficult to know or estimate. Use a theoretical bound or a validated a posteriori procedure under its stated assumptions, such as justified coefficient-decay conditions; do not reinterpret an IID sample SD as a deterministic QMC bound. For approximation bias, a mean correction can help fit a convergence model, but a bound on the sum of omitted corrections needs assumptions on the remaining hierarchy. Quantify uncertainty in estimated correction means and model parameters. Do not choose L merely because one noisy correction is small. Independent RQMC replication supports variance estimation; very small R does not by itself support a reliable confidence interval or a finite-sample coverage guarantee. The pilot/amplitude model is for allocation and planning, not an automatic stopping certificate.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2">
+
+<h3 id="mlmc-glossary">MLMC glossary: contributions</h3>
+<p><span id="mlmc-error-work-glossary"></span> <span id="two-level-notation"></span></p>
+<p>The same notation works for <span class="math inline">\(L=2\)</span> or many levels</p>
+<div class="mlmc-glossary">
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\ell\)</span>, <span class="math inline">\(L\)</span></td>
+<td style="text-align: left;">Level index and finest included level</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(d_\ell\)</span>, <span class="math inline">\(f_{d_\ell}\)</span></td>
+<td style="text-align: left;">Resolution and approximate output function</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(Y_\ell\)</span></td>
+<td style="text-align: left;">Cheap output at level 1; fine output minus coarse output at later levels</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mu_\ell\)</span>, <span class="math inline">\(\hmu_\ell\)</span></td>
+<td style="text-align: left;">Contribution mean <span class="math inline">\(\Ex(Y_\ell)\)</span> and its estimate</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mu_{d_L}\)</span></td>
+<td style="text-align: left;">Mean of the finest approximation: <span class="math inline">\(\sum_\ell\mu_\ell\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(V_\ell\)</span></td>
+<td style="text-align: left;">IID contribution variance <span class="math inline">\(\var(Y_\ell)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="slide level2">
+
+<h3 id="mlmc-work-glossary">MLMC glossary: samples and work</h3>
+<div class="mlmc-glossary">
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n_\ell\)</span>, <span class="math inline">\(n=\sum_\ell n_\ell\)</span></td>
+<td style="text-align: left;">Level sample count and total sample count</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\$_\ell\)</span></td>
+<td style="text-align: left;">Work for one complete contribution at level <span class="math inline">\(\ell\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(w_\ell\)</span></td>
+<td style="text-align: left;">Sample allocation weight: <span class="math inline">\(n_\ell/n=w_\ell/\sum_k w_k\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Total work, for two or many levels</p>
+<p><span class="math display">\[
+C=n_1\$_1+n_2\$_2+\cdots+n_L\$_L
+=\sum_{\ell=1}^L n_\ell\$_\ell
+\]</span></p>
+<p><span class="math inline">\(C(\varepsilon)\)</span> is the work needed at error tolerance <span class="math inline">\(\varepsilon\)</span></p>
+<div class="key-point">
+<p><span class="alert">Sample counts</span> and <span class="alert">work shares</span> differ</p>
+</div>
+<aside class="notes">
+<p>Introduce the method-specific amplitude A_l and decay power p only when needed in the two-level error models. For IID, A_l^2=V_l. Random methods use RMSE; deterministic QMC uses a justified absolute-error bound.</p>
+<p>The fixed work budget C determines n; n and C are not independently imposed budgets. Work shares are proportional to cost_l w_l, whereas sample shares are proportional to w_l. Complete contribution work includes inputs, transforms, and coarse/fine evaluations with any legitimate reuse. Setup, pilots, and allowed sample-size rounding must also be charged.</p>
+<p>For RQMC, n_l=R N_l counts all evaluations over a fixed number R of independent randomizations with N_l points in each run. Estimate variance of the complete reported mean across independent randomizations, rather than using individual output variance as an RQMC error estimate. These additional symbols belong in the notebook and detailed notes, not the opening catalog.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -3009,7 +2990,7 @@ q(s)=\operatorname{Loss}(\theta)+g s+\tfrac12 h s^2
 <h3 id="gradient-and-stochastic-gradient-paths">Gradient and stochastic-gradient paths</h3>
 <p><span id="quadratic-component-losses"></span></p>
 <p>Toy objective: <span class="alert"><span class="math inline">\(m=2\)</span> parameters</span>, average of <span class="alert"><span class="math inline">\(N=1{,}000\)</span> loss terms</span><br> <span class="alert">Equal component-gradient work</span>: 45 GD moves versus 4,500 mini-batch moves<br> 45,000 contributions each: 1,000 per GD move; 10 per SGD move (<span class="math inline">\(b=10\)</span>)<br> Common rate <span class="math inline">\(\eta=0.5\)</span>; picture shows <span class="alert">first 60 mini-batch moves</span> (600 contributions)</p>
-<div id="9c403b84" class="cell" data-fig-height="5.8" data-fig-width="9.5" data-execution_count="5">
+<div id="5fda16f8" class="cell" data-fig-height="5.8" data-fig-width="9.5" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
