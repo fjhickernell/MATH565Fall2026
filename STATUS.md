@@ -729,6 +729,9 @@ appropriate phase rather than appended indiscriminately.
   - [x] Link the control-variate and two-level slides, derive the optimal
     coefficient for an estimated control mean, and compare IID work at the
     same RMSE including the cost of estimating that mean.
+  - [x] For the next offering, open two-level Monte Carlo with an unknown
+    control mean, then use coefficient one to motivate telescoping. Keep the
+    same-RMSE comparison and cite the weighted extensions in the hierarchy.
   - [x] Add a concrete Brownian coarse/fine coupling example, make the
     November 3 allocation continuation consecutive, and align SGD's average
     loss and unbiased-gradient identity with an actual finite-component

@@ -1,8 +1,11 @@
 # Next task
 
-## Immediate next work — final preparation and project follow-up
+## Immediate next work — final grading and project follow-up
 
-Send the in-class final to the Center for Disability Resources by December 8.
+Grade the final by December 15, then submit and verify final grades in Banner
+on Tuesday afternoon, December 15. The official deadline is Wednesday,
+December 16 at noon CST.
+
 Check for any outstanding follow-up from the
 [November 23–24 presentations](https://iit.instructure.com/courses/25777/discussion_topics/110202).
 
@@ -704,9 +707,12 @@ live verification and instructor/visual review remain pending.
 Continue instructor review of Selected Topics, then move to SGD. Keep the
 concrete two-level development and derivative intuition; teach the many-level
 case through quoted results and general ideas rather than further derivations.
-The common glossary now has two short slides before Two-Level, with core
-contributions, sample counts, work, and allocation weights. Method-specific
-amplitudes are introduced locally; geometric-rate symbols stay in notes.
+For the next offering, motivate two-level Monte Carlo by estimating an
+unknown control mean on a separate cheap batch. Use coefficient one to
+derive the paired correction, compare work at the same RMSE, and then extend
+the construction to a telescoping hierarchy. The two linked glossary
+slides are at the end of the section. Method-specific amplitudes are
+introduced locally; geometric-rate symbols stay in notes.
 
 The many-level flow keeps six visible slides: coupled hierarchy, sampling error
 and approximation bias, the quoted IID allocation, why coupling can control sampling cost,

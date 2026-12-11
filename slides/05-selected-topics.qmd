@@ -230,102 +230,76 @@ Combine many cheap coarse samples with fewer correction samples to [reduce the c
 - [Why telescoping helps](#why-telescoping-helps)
 - [Cost versus accuracy: IID](#multilevel-random-cost-exponent)
 
----
+## Two-level Monte Carlo {#two-level-monte-carlo .tree-marker-slide tree-marker="estimation"}
 
-### MLMC glossary: contributions {#mlmc-glossary}
+<span id="two-level-control-variate"></span>
 
-<span id="mlmc-error-work-glossary"></span>
-<span id="two-level-notation"></span>
+What if a good control variate has an [unknown mean]{.alert}?
 
-The same notation works for $L=2$ or many levels
+Target the fine mean $\mu=\Ex\bigl[f_{d_2}(\vX_{1:d_2})\bigr]$<br>
+Use the cheap coarse output $Y_1=f_{d_1}(\vX_{1:d_1})$ as the control, with $d_1\ll d_2$
 
-::: {.mlmc-glossary}
-| Symbol | Meaning |
-|:---|:---|
-| $\ell$, $L$ | Level index and finest included level |
-| $d_\ell$, $f_{d_\ell}$ | Resolution and approximate output function |
-| $Y_\ell$ | Cheap output at level 1; fine output minus coarse output at later levels |
-| $\mu_\ell$, $\hmu_\ell$ | Contribution mean $\Ex(Y_\ell)$ and its estimate |
-| $\mu_{d_L}$ | Mean of the finest approximation: $\sum_\ell\mu_\ell$ |
-| $V_\ell$ | IID contribution variance $\var(Y_\ell)$ |
-:::
+- $n_1$ [independent coarse-only paths]{.alert} give $\hmu_1$, an estimate of $\mu_1=\Ex(Y_1)$
+- $n_2$ [paired paths]{.alert} give the fine average $\hmu_{\mathrm{fine}}$ and coarse average $\hmu_1^{(2)}$
 
----
-
-### MLMC glossary: samples and work {#mlmc-work-glossary}
-
-::: {.mlmc-glossary}
-| Symbol | Meaning |
-|:---|:---|
-| $n_\ell$, $n=\sum_\ell n_\ell$ | Level sample count and total sample count |
-| $\$_\ell$ | Work for one complete contribution at level $\ell$ |
-| $w_\ell$ | Sample allocation weight: $n_\ell/n=w_\ell/\sum_k w_k$ |
-:::
-
-Total work, for two or many levels
+In the [control-variate estimate from {{< meta decks.d04.short_title >}}]({{< meta decks.d04.file >}}#control-variates), replace $\mu_1$ with $\hmu_1$
 
 $$
-C=n_1\$_1+n_2\$_2+\cdots+n_L\$_L
-=\sum_{\ell=1}^L n_\ell\$_\ell
+\hmu(\beta_{\mathrm{CV}})
+=\hmu_{\mathrm{fine}}-\beta_{\mathrm{CV}}\underbrace{\bigl(\hmu_1^{(2)}-\hmu_1\bigr)}_{\text{mean-zero control}}
 $$
-
-$C(\varepsilon)$ is the work needed at error tolerance $\varepsilon$
 
 ::: {.key-point}
-[Sample counts]{.alert} and [work shares]{.alert} differ
+Both coarse averages estimate the [same mean]{.alert}, so their difference has expectation zero
 :::
 
 ::: {.notes}
-Introduce the method-specific amplitude A_l and decay power p only when
-needed in the two-level error models. For IID, A_l^2=V_l. Random methods
-use RMSE; deterministic QMC uses a justified absolute-error bound.
+The control-variate idea is to center a coarse output by its mean. Here the
+mean is unknown, so we use an independent unbiased estimate. The paired
+coarse average has the same expectation as the coarse-only average because
+the two batches use the same coarse marginal law. With a fixed coefficient,
+the estimator is unbiased for the mean at the chosen fine resolution.
+For the standard two-level estimator, the two batches are independent so
+their sampling variances add. Within each pair, couple the coarse and fine
+outputs on a shared path or compatible inputs to reduce correction variance.
 
-The fixed work budget C determines n; n and C are not independently imposed
-budgets. Work shares are proportional to cost_l w_l, whereas sample shares
-are proportional to w_l. Complete contribution work includes inputs,
-transforms, and coarse/fine evaluations with any legitimate reuse.
-Setup, pilots, and allowed sample-size rounding must also be charged.
-
-For RQMC, n_l=R N_l counts all evaluations over a fixed number R of
-independent randomizations with N_l points in each run. Estimate variance
-of the complete reported mean across independent randomizations, rather than
-using individual output variance as an RQMC error estimate. These additional
-symbols belong in the notebook and detailed notes, not the opening catalog.
+See [Giles (2015), Section 1.2](https://people.maths.ox.ac.uk/~gilesm/files/acta15.pdf#page=3)
+and [Pasupathy et al. (2012)](https://web.ics.purdue.edu/~pasupath/PAPERS/2012pastaaschwan.pdf#page=3).
 :::
 
-## Two-level Monte Carlo {#two-level-monte-carlo .tree-marker-slide tree-marker="estimation"}
+---
+
+### From a control variate to two levels {#two-level-estimator}
 
 <span id="splitting-an-expectation"></span>
 
-We want to compute $\Ex\bigl[f_{d}(\vX_{1:d})\bigr]$ for large $d$
+Set $\beta_{\mathrm{CV}}=1$ and subtract the coarse output on each [shared path]{.alert}
 
-But large $d$ costs more, e.g., $\$\bigl(f_d(\vX_{1:d})\bigr)\propto d$
-
-- [Computational finance]{.alert}: $d=$ time steps $\times$ number of assets
-- [ODE/PDE models with random fields]{.alert}: $d=$ grid points representing the field
-
-Choose $d_1\ll d_2=d$; couple the outputs to [reduce the variance of their difference]{.alert}
+$$
+Y_2=f_{d_2}(\vX_{1:d_2})-f_{d_1}(\vX_{1:d_1})
+\qquad \mu=\Ex(Y_1)+\Ex(Y_2)
+$$
 
 \begin{align*}
-Y_1&=f_{d_1}(\vX_{1:d_1})& &\alerttext{cheap}\text{ approximation}\\
-Y_2&=f_{d_2}(\vX_{1:d_2})-f_{d_1}(\vX_{1:d_1})& &\alerttext{expensive}\text{ correction}
+\hmu(1)
+&=\hmu_{\mathrm{fine}}-\bigl(\hmu_1^{(2)}-\hmu_1\bigr)\\
+&=\hmu_1+\underbrace{\bigl(\hmu_{\mathrm{fine}}-\hmu_1^{(2)}\bigr)}_{\hmu_2}
 \end{align*}
 
-$$
-\mu=\Ex\{f_{d}(\vX_{1:d})\}=\Ex(Y_1)+\Ex(Y_2)
-$$
-
 ::: {.key-point}
-Estimate the [cheap part often]{.alert} and the [expensive correction less often]{.alert}, if its error is easier to control
+Use [many cheap coarse draws]{.alert} and fewer pairs when the correction has [low variance]{.alert}
 :::
 
 ::: {.notes}
 Here mu is the full two-level mean at the fixed fine resolution d=d2,
 equal to mu1+mu2. The hierarchy section separately distinguishes a finite
 fine mean from a limiting target when introducing approximation bias.
-The displayed linear cost is an illustrative model for evaluation,
-not a universal dimension law. Cost includes input generation, transforms,
-and evaluation; dense factorizations or other solvers can cost more than O(d).
+Choosing a unit coefficient makes the correction the actual pathwise
+difference between resolutions. Nearby outputs that agree on the same path
+produce a small correction variance. This unit-coefficient construction
+extends directly to differences between successive resolutions.
+An illustrative cost model is linear in d. Cost includes input generation,
+transforms, and evaluation; dense factorizations or other solvers can cost more.
 In finance, d can count the scalar random inputs for a time-by-asset path
 discretization. In a random-field ODE/PDE model, d can count field values
 on a grid; the field-generation and solver costs need not be linear in d.
@@ -796,86 +770,17 @@ still need to be counted in an implemented comparison.
 
 ---
 
-### Two levels as a control variate {#two-level-control-variate}
-
-Let $\hmu_1^{(2)}$ be the coarse average on the $n_2$ paired paths
-
-$$
-\hmu(\beta_{\mathrm{CV}})
-=\underbrace{\hmu_2+\hmu_1^{(2)}}_{\text{fine average}}
--\beta_{\mathrm{CV}}\underbrace{\bigl(\hmu_1^{(2)}-\hmu_1\bigr)}_{\text{mean-zero control}}
-$$
-
-Substituting a known $\mu_1$ for $\hmu_1$ gives the usual [control-variate estimate]({{< meta decks.d04.file >}}#control-variates)
-
-For [fixed IID counts]{.alert}, the variance-minimizing coefficient is
-
-$$
-\beta_{\mathrm{CV},*}
-=\underbrace{\frac{n_1}{n_1+n_2}}_{\text{estimated mean adjustment}}
-\underbrace{\left(1+\frac{\cov(Y_1,Y_2)}{V_1}\right)}_{\text{known-mean coefficient}}
-$$
-
-::: {.key-point}
-With good coupling and many more coarse-only paths, the best coefficient is close to one<br>
-Setting $\beta_{\mathrm{CV}}=1$ gives standard two-level Monte Carlo and [avoids fitting]{.alert}
-:::
-
-::: {.refs}
-Weighted multilevel extensions in
-[Gorodetsky et al. (2020)](https://www.alexgorodetsky.com/static/papers/gorodetsky_et_all_acv_2020.pdf#page=8)
-and [Li and Ware (2024)](https://arxiv.org/html/2405.03453v1#S2)
-:::
-
-::: {.notes}
-The $n_1$ coarse-only paths are independent of the $n_2$ paired paths. Both
-coarse averages estimate $\mu_1$, so the control has mean zero. Any fixed
-coefficient preserves unbiasedness for the mean at the fine resolution.
-Within the paired batch, $Y_1$ and $Y_2$ are evaluated on the same path.
-Setting $\beta_{\mathrm{CV}}=1$ cancels the paired coarse average, leaving
-$\hmu_1+\hmu_2$.
-
-For finite second moments and $V_1>0$, the variance is
-$\beta_{\mathrm{CV}}^2V_1/n_1+
-\var(Y_2+(1-\beta_{\mathrm{CV}})Y_1)/n_2$.
-Minimizing it gives the displayed coefficient. The adjustment shrinks the
-known-mean coefficient toward zero because $\hmu_1$ contributes sampling
-variance. The bound $|\cov(Y_1,Y_2)|/V_1\le\sqrt{V_2/V_1}$ shows why a
-small correction variance puts the known-mean coefficient close to one.
-When coarse-only paths greatly outnumber paired paths, the adjustment
-factor is also close to one. The variance gain from fitting is quadratic
-in the distance of the optimum from one, so the gain can be small and
-estimation error can erase it. Fit on an independent pilot to preserve
-unbiasedness when a fitted coefficient is worthwhile.
-For a fixed total work comparison, tune the sample counts together with the
-coefficient and include pilot work. For RQMC, use covariances of the randomized
-estimates across replications.
-
-For more levels, form one mean-zero control per coarser approximation by
-taking the difference of its averages on the two adjacent batches that
-evaluate it. All unit coefficients recover standard MLMC. Adjacent controls
-share a batch, so use their joint covariance to fit the coefficients.
-Gorodetsky et al., equation (21), give this weighted estimator. Li and Ware,
-Section 2, develop recursive weighting and sample allocation.
-
-Two-level sources: [Giles (2015), Section 1.2](https://people.maths.ox.ac.uk/~gilesm/files/acta15.pdf#page=3)
-and [Pasupathy et al. (2012), equation (2)](https://web.ics.purdue.edu/~pasupath/PAPERS/2012pastaaschwan.pdf#page=3).
-:::
-
----
-
 ### Which method saves work at the same RMSE? {#control-variate-two-level-work}
 
 Fix the fine target $\mu$ and IID RMSE $\varepsilon$, with optimal sample counts
 
-Let $\rho=\corr(Y_1+Y_2,Y_1)$ and $V_2(\beta_{\mathrm{CV}})=\var\bigl(Y_2+(1-\beta_{\mathrm{CV}})Y_1\bigr)$
+Let $\rho=\corr(Y_1+Y_2,Y_1)$ be the fine–coarse correlation on the paired paths
 
 | Method | Sampling work constant $\varepsilon^2 C(\varepsilon)$ |
 |:---|:---|
 | Direct fine Monte Carlo | $V\$$ |
 | Optimal CV with known $\mu_1$ | $V(1-\rho^2)\$_2$ |
-| Optimal CV with estimated $\mu_1$ | $\min_{\beta_{\mathrm{CV}}}\Bigl(\sqrt{\beta_{\mathrm{CV}}^2V_1\$_1}+\sqrt{V_2(\beta_{\mathrm{CV}})\$_2}\Bigr)^2$ |
-| Standard two-level Monte Carlo | $\Bigl(\sqrt{V_1\$_1}+\sqrt{V_2\$_2}\Bigr)^2$ |
+| Two-level Monte Carlo with estimated $\mu_1$ | $\Bigl(\sqrt{V_1\$_1}+\sqrt{V_2\$_2}\Bigr)^2$ |
 
 Estimating $\mu_1=\Ex(Y_1)$ adds [coarse-only work]{.alert} $n_1\$_1$ to the paired work $n_2\$_2$
 
@@ -890,44 +795,17 @@ $\$_2$ includes both model evaluations with any reuse and is at least $\$$.
 Take a known coarse mean to be available at negligible cost in the second
 row. If obtaining it requires one-time work, add that work to the comparison.
 
-For the estimated-mean row, the coarse estimate is unbiased and independent
-of the paired batch. At fixed $\beta_{\mathrm{CV}}$, the sampling variance is
-$\beta_{\mathrm{CV}}^2V_1/n_1+V_2(\beta_{\mathrm{CV}})/n_2$ and the sampling
-work is $n_1\$_1+n_2\$_2$. The table applies the continuous IID allocation
-rule to these two terms. Setting $\beta_{\mathrm{CV}}=1$ gives the standard
-two-level row since $V_2(1)=V_2$. The minimization over $\beta_{\mathrm{CV}}$
-then gives the best sampling work over both coefficient and counts.
-
-Equivalently, put $r=n_1/n_2$ and first use the fixed-count optimum from
-the preceding slide. Its sampling work constant is
-$V(\$_2+r\$_1)\{1-\rho^2r/(1+r)\}$. For $0<\$_1<\$_2$ and $\rho^2<1$,
-minimize at
-$$
-r_*=\max\left\{0,\sqrt{\frac{\rho^2(\$_2-\$_1)}{(1-\rho^2)\$_1}}-1\right\}
-\qquad
-\beta_{\mathrm{CV},*}=\frac{r_*}{1+r_*}
-\left(1+\frac{\cov(Y_1,Y_2)}{V_1}\right)
-$$
-See [Pasupathy et al. (2012), Section 2.2](https://web.ics.purdue.edu/~pasupath/PAPERS/2012pastaaschwan.pdf#page=3).
-If $r_*=0$, the estimated-mean design uses no coarse-only draws and
-its coefficient is zero. Compare with the actual fine-only cost $\$$
-in either case.
-
-The optimal fixed-count variance is
-$V\{(1-\rho^2)/n_2+\rho^2/(n_1+n_2)\}\ge V/(n_1+n_2)$.
-If both types of draw cost at least $\$$, the same budget buys at least
-$n_1+n_2$ direct fine draws. Correlation can lower variance at a fixed
-number of paired draws. At those per-draw costs, direct sampling is at
-least as efficient. Equal spending on the two batches can still help when the
-control-only batch contains more draws because each draw costs less.
-If $\$_2=\$$, estimating the mean saves work with optimal allocation
-exactly when $\rho^2>\$_1/\$$. Either sign of correlation can help with
-the corresponding coefficient.
+The last row uses the standard two-level estimator with coefficient one.
+Its sampling variance is $V_1/n_1+V_2/n_2$ and the work is
+$n_1\$_1+n_2\$_2$. The table applies the continuous IID allocation to those
+two terms, so both the uncertainty and work of estimating the coarse mean
+enter the comparison. If both types of draw cost at least $\$$, its work
+constant is at least $\$(\sqrt{V_1}+\sqrt{V_2})^2\ge V\$$ by the triangle
+inequality for standard deviations.
 
 For known-mean CV, the test simplifies to $(1-\rho^2)\$_2<\$$. In practice,
 account for integer counts and add setup and any independent pilot work to
-the sampling work $C(\varepsilon)$ before comparing methods. When the
-coefficient is fitted, the residual variance depends on that fit.
+the sampling work $C(\varepsilon)$ before comparing methods.
 :::
 
 ---
@@ -1032,7 +910,8 @@ More samples reduce integration error; finer grids address approximation bias
 
 ## A hierarchy of coupled approximations {#infinite-dimensional-expectations .tree-marker-slide tree-marker="estimation"}
 
-Repeat the [two-level idea]{.alert} on grids $d_1<d_2<\cdots<d_L$
+Use each coarse approximation as the [control for the next finer one]{.alert}<br>
+Repeat the two-level construction on grids $d_1<d_2<\cdots<d_L$
 
 \begin{align*}
 Y_1&=f_{d_1}(\vX_{1:d_1})\\
@@ -1051,8 +930,17 @@ $$
 One cheap approximation plus differences of [coupled fine/coarse pairs]{.alert}
 :::
 
+::: {.refs}
+Weighted extensions in
+[Gorodetsky et al. (2020)](https://www.alexgorodetsky.com/static/papers/gorodetsky_et_all_acv_2020.pdf#page=8)
+and [Li and Ware (2024)](https://arxiv.org/html/2405.03453v1#S2)
+:::
+
 ::: {.notes}
-The two-level construction extends without a new integration principle.
+At the finest level, use the next-coarser approximation as the control.
+Estimate that control mean by applying the same construction one level down.
+With unit weights throughout, this recursion gives the displayed sum of
+neighboring differences. The cited papers develop extensions with fitted weights.
 Use compatible inputs within each difference and separate independent sample
 sets or randomizations for the different level means.
 Couple the two neighboring approximation outputs within each correction.
@@ -1674,6 +1562,69 @@ Independent RQMC replication supports variance estimation; very small R does
 not by itself support a reliable confidence interval or a finite-sample
 coverage guarantee. The pilot/amplitude model is for allocation and planning,
 not an automatic stopping certificate.
+:::
+
+---
+
+### MLMC glossary: contributions {#mlmc-glossary}
+
+<span id="mlmc-error-work-glossary"></span>
+<span id="two-level-notation"></span>
+
+The same notation works for $L=2$ or many levels
+
+::: {.mlmc-glossary}
+| Symbol | Meaning |
+|:---|:---|
+| $\ell$, $L$ | Level index and finest included level |
+| $d_\ell$, $f_{d_\ell}$ | Resolution and approximate output function |
+| $Y_\ell$ | Cheap output at level 1; fine output minus coarse output at later levels |
+| $\mu_\ell$, $\hmu_\ell$ | Contribution mean $\Ex(Y_\ell)$ and its estimate |
+| $\mu_{d_L}$ | Mean of the finest approximation: $\sum_\ell\mu_\ell$ |
+| $V_\ell$ | IID contribution variance $\var(Y_\ell)$ |
+:::
+
+---
+
+### MLMC glossary: samples and work {#mlmc-work-glossary}
+
+::: {.mlmc-glossary}
+| Symbol | Meaning |
+|:---|:---|
+| $n_\ell$, $n=\sum_\ell n_\ell$ | Level sample count and total sample count |
+| $\$_\ell$ | Work for one complete contribution at level $\ell$ |
+| $w_\ell$ | Sample allocation weight: $n_\ell/n=w_\ell/\sum_k w_k$ |
+:::
+
+Total work, for two or many levels
+
+$$
+C=n_1\$_1+n_2\$_2+\cdots+n_L\$_L
+=\sum_{\ell=1}^L n_\ell\$_\ell
+$$
+
+$C(\varepsilon)$ is the work needed at error tolerance $\varepsilon$
+
+::: {.key-point}
+[Sample counts]{.alert} and [work shares]{.alert} differ
+:::
+
+::: {.notes}
+Introduce the method-specific amplitude A_l and decay power p only when
+needed in the two-level error models. For IID, A_l^2=V_l. Random methods
+use RMSE; deterministic QMC uses a justified absolute-error bound.
+
+The fixed work budget C determines n; n and C are not independently imposed
+budgets. Work shares are proportional to cost_l w_l, whereas sample shares
+are proportional to w_l. Complete contribution work includes inputs,
+transforms, and coarse/fine evaluations with any legitimate reuse.
+Setup, pilots, and allowed sample-size rounding must also be charged.
+
+For RQMC, n_l=R N_l counts all evaluations over a fixed number R of
+independent randomizations with N_l points in each run. Estimate variance
+of the complete reported mean across independent randomizations, rather than
+using individual output variance as an RQMC error estimate. These additional
+symbols belong in the notebook and detailed notes, not the opening catalog.
 :::
 
 # Stochastic Gradient Descent {#stochastic-gradient-descent-section .tree-marker-slide tree-marker="stochastic-optimization"}
