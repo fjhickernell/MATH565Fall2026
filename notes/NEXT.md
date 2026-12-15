@@ -2,8 +2,11 @@
 
 ## Immediate next work — final grading and project follow-up
 
-Grade the final by December 15, then submit and verify final grades in Banner
-on Tuesday afternoon, December 15. The official deadline is Wednesday,
+The [Tests page](https://fjhickernell.github.io/MATH565Fall2026/pages/tests.html)
+links to the in-class final solutions and anonymous score distribution. The
+same answer PDF is in the canonical test archive.
+
+Submit and verify final grades in Banner. The official deadline is Wednesday,
 December 16 at noon CST.
 
 Check for any outstanding follow-up from the
